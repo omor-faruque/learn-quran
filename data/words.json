@@ -1,0 +1,1940 @@
+[
+  {
+    "word_id": 1,
+    "arabic": "الله",
+    "transliteration": "Al-lah",
+    "translation": "Allah",
+    "occurrences": 2550,
+    "type": "Noun",
+    "image": "001-Al-lah.jpg",
+    "example": {
+      "arabic": "اللهُ كَرِيم",
+      "pronunciation": "Allahu kareem",
+      "meaning": "Allah is generous"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 2,
+    "arabic": "الشَّيْطن",
+    "transliteration": "Ash-shaytaan",
+    "translation": "Satan",
+    "occurrences": 88,
+    "type": "Noun",
+    "root": "ش طن",
+    "image": "002-Ash-shaytaan.jpg",
+    "example": {
+      "arabic": "أَعُوذُ بِاللهِ مِنَ الشَّيْطَان",
+      "pronunciation": "A'oodhu billahi minash-shaytaan",
+      "meaning": "I seek refuge in Allah from Satan"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 3,
+    "arabic": "هُوَ",
+    "transliteration": "huwa",
+    "translation": "he",
+    "occurrences": 481,
+    "type": "Noun",
+    "image": "003-huwa.jpg",
+    "example": {
+      "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+      "pronunciation": "Qul huwal-lahu ahad",
+      "meaning": "Say, He is Allah, [who is] One"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 4,
+    "arabic": "هُمْ",
+    "transliteration": "hum",
+    "translation": "they",
+    "occurrences": 444,
+    "type": "Noun",
+    "image": "004-hum.jpg",
+    "example": {
+      "arabic": "الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ",
+      "pronunciation": "Alladhina hum 'an salatihim sahoon",
+      "meaning": "Those who they are neglectful of their prayers"
+    },
+    "difficult": true
+  },
+  {
+    "word_id": 5,
+    "arabic": "اَنْتَ",
+    "transliteration": "'anta",
+    "translation": "you",
+    "occurrences": 81,
+    "type": "Noun",
+    "image": "005-'anta.jpg",
+    "example": {
+      "arabic": "أَنْتَ بِخَيْر",
+      "pronunciation": "Anta bikhayr",
+      "meaning": "You are okay"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 6,
+    "arabic": "اَنَا",
+    "transliteration": "'anaa",
+    "translation": "I",
+    "occurrences": 68,
+    "type": "Noun",
+    "image": "006-'anaa.jpg",
+    "example": {
+      "arabic": "أَنَا بِخَيْر",
+      "pronunciation": "Anaa bikhayr",
+      "meaning": "I am okay"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 7,
+    "arabic": "اَنْتُمْ",
+    "transliteration": "'antum",
+    "translation": "you all",
+    "occurrences": 135,
+    "type": "Noun",
+    "image": "007-'antum.jpg",
+    "example": {
+      "arabic": "أَنْتُمْ بِخَيْر",
+      "pronunciation": "Antum bikhayr",
+      "meaning": "You all are okay"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 8,
+    "arabic": "نَحْنُ",
+    "transliteration": "nahnu",
+    "translation": "we",
+    "occurrences": 86,
+    "type": "Noun",
+    "image": "008-nahnu.jpg",
+    "example": {
+      "arabic": "نَحْنُ هُنَا",
+      "pronunciation": "Nahnu hunaa",
+      "meaning": "We are here"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 9,
+    "arabic": "مَنْ",
+    "transliteration": "man",
+    "translation": "who",
+    "occurrences": 831,
+    "type": "Noun",
+    "image": "009-man.jpg",
+    "example": {
+      "arabic": "فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ",
+      "pronunciation": "Fa-amma man thaqulat mawazeenuhu",
+      "meaning": "As for he whose scales are heavy [with good deeds]"
+    },
+    "difficult": true
+  },
+  {
+    "word_id": 10,
+    "arabic": "هَلُ",
+    "transliteration": "hal",
+    "translation": "Is, Do, Are...?",
+    "occurrences": 93,
+    "type": "Particle",
+    "image": "010-hal.jpg",
+    "example": {
+      "arabic": "هَلْ أَنْتَ بِخَيْر؟",
+      "pronunciation": "Hal anta bikhayr?",
+      "meaning": "Are you okay?"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 11,
+    "arabic": "خَيْر",
+    "transliteration": "khayr",
+    "translation": "best",
+    "occurrences": 176,
+    "type": "Noun",
+    "root": "خير",
+    "image": "011-khayr.jpg",
+    "example": {
+      "arabic": "هُوَ خَيْرٌ لَكَ",
+      "pronunciation": "Huwa khayrun laka",
+      "meaning": "He/It is best for you"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 12,
+    "arabic": "اسم",
+    "transliteration": "'ism",
+    "translation": "Name",
+    "occurrences": 39,
+    "type": "Noun",
+    "root": "س م و",
+    "image": "012-'ism.jpg",
+    "example": {
+      "arabic": "مَا اسْمُكَ؟",
+      "pronunciation": "Mas-muka?",
+      "meaning": "What is your name?"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 13,
+    "arabic": "الرَّحْمن",
+    "transliteration": "'Ar-rahmaan",
+    "translation": "the Most Gracious",
+    "occurrences": 57,
+    "type": "Noun",
+    "root": "رح م",
+    "image": "013-'Ar-rahmaan.jpg",
+    "example": {
+      "arabic": "الرَّحْمَنُ الرَّحِيم",
+      "pronunciation": "Ar-rahmaanir-raheem",
+      "meaning": "The Most Gracious, the Most Merciful"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 14,
+    "arabic": "الرَّحِيم",
+    "transliteration": "Ar-raheem",
+    "translation": "the Most Merciful",
+    "occurrences": 116,
+    "type": "Noun",
+    "root": "رح م",
+    "image": "014-Ar-raheem.jpg",
+    "example": {
+      "arabic": "اللهُ رَّحِيم",
+      "pronunciation": "Allahu raheem",
+      "meaning": "Allah is Most Merciful"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 15,
+    "arabic": "اَلْكَرِيم",
+    "transliteration": "Al-Kareem",
+    "translation": "Generous",
+    "occurrences": 27,
+    "type": "Noun",
+    "root": "كرم",
+    "image": "015-Al-Kareem.jpg",
+    "example": {
+      "arabic": "أَنْتَ كَرِيم",
+      "pronunciation": "Anta kareem",
+      "meaning": "You are generous"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 16,
+    "arabic": "اَلْحَمْد",
+    "transliteration": "Al-hamd",
+    "translation": "All praises and thanks",
+    "occurrences": 149,
+    "type": "Noun",
+    "root": "ح م د",
+    "image": "016-Al-hamd.jpg",
+    "example": {
+      "arabic": "الْحَمْدُ لله",
+      "pronunciation": "Al-hamdu lillah",
+      "meaning": "All praise is for Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 17,
+    "arabic": "لله",
+    "transliteration": "lil-laahi",
+    "translation": "for Allah / to Allah",
+    "occurrences": 149,
+    "type": "Particle",
+    "image": "017-lil-laahi.jpg",
+    "example": {
+      "arabic": "الشُّكْرُ لله",
+      "pronunciation": "Ash-shukru lillah",
+      "meaning": "Thanks be to Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 18,
+    "arabic": "الْعُلَمِينَ",
+    "transliteration": "Al-aalameena",
+    "translation": "the worlds",
+    "occurrences": 73,
+    "type": "Noun",
+    "root": "ع ل م",
+    "image": "018-Al-aalameena.jpg",
+    "example": {
+      "arabic": "رَبِّ الْعَالَمِين",
+      "pronunciation": "Rabbil-'aalameen",
+      "meaning": "Lord of the worlds"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 19,
+    "arabic": "مُسْلِم",
+    "transliteration": "Muslim",
+    "translation": "Muslim",
+    "occurrences": 42,
+    "type": "Noun",
+    "root": "س ل م",
+    "image": "019-Muslim.jpg",
+    "example": {
+      "arabic": "أَنَا مُسْلِم",
+      "pronunciation": "Anaa muslim",
+      "meaning": "I am a Muslim"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 20,
+    "arabic": "مُؤْمِن",
+    "transliteration": "mu'min",
+    "translation": "believer",
+    "occurrences": 230,
+    "type": "Noun",
+    "root": "أمن",
+    "image": "020-mu'min.jpg",
+    "example": {
+      "arabic": "هُوَ مُؤْمِن",
+      "pronunciation": "Huwa mu'min",
+      "meaning": "He is a believer"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 21,
+    "arabic": "مُشْرِك",
+    "transliteration": "mushrik",
+    "translation": "polytheist",
+    "occurrences": 49,
+    "type": "Noun",
+    "root": "شرك",
+    "image": "021-mushrik.jpg",
+    "example": {
+      "arabic": "لَا تَكُنْ مُشْرِكًا",
+      "pronunciation": "Laa takun mushrikan",
+      "meaning": "Do not be a polytheist"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 22,
+    "arabic": "كَافِر",
+    "transliteration": "kaafir",
+    "translation": "disbeliever",
+    "occurrences": 134,
+    "type": "Noun",
+    "root": "ك ف ر",
+    "image": "022-kaafir.jpg",
+    "example": {
+      "arabic": "هُوَ كَافِر",
+      "pronunciation": "Huwa kaafir",
+      "meaning": "He is a disbeliever"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 23,
+    "arabic": "صَالِح",
+    "transliteration": "şaalih",
+    "translation": "a righteous person",
+    "occurrences": 136,
+    "type": "Noun",
+    "root": "ص ل ح",
+    "image": "023-saalih.jpg",
+    "example": {
+      "arabic": "رَجُلٌ صَالِح",
+      "pronunciation": "Rajulun saalih",
+      "meaning": "A righteous man"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 24,
+    "arabic": "یَومُ",
+    "transliteration": "yawm",
+    "translation": "day",
+    "occurrences": 405,
+    "type": "Noun",
+    "root": "يَوْم",
+    "image": "024-yawm.jpg",
+    "example": {
+      "arabic": "مَالِكِ يَوْمِ الدِّينِ",
+      "pronunciation": "Māliki yawmi d-dīn",
+      "meaning": "Master of the Day of Judgment"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 25,
+    "arabic": "اَلدِّين",
+    "transliteration": "'Ad-deen",
+    "translation": "the Judgment",
+    "occurrences": 92,
+    "type": "Noun",
+    "root": "دين",
+    "image": "025-'Ad-deen.jpg",
+    "example": {
+      "arabic": "مَالِكِ يَوْمِ الدِّينِ",
+      "pronunciation": "Maaliki Yawmid-deen",
+      "meaning": "Master of the Day of Judgment"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 26,
+    "arabic": "إِيَّاكَ",
+    "transliteration": "'iyyaaka",
+    "translation": "You Alone",
+    "occurrences": 24,
+    "type": "Noun",
+    "image": "026-'iyyaaka.jpg",
+    "example": {
+      "arabic": "إِيَّاكَ نَعْبُد",
+      "pronunciation": "Iyyaaka na'bud",
+      "meaning": "You alone we worship"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 27,
+    "arabic": "رب",
+    "transliteration": "Rabb",
+    "translation": "Lord",
+    "occurrences": 971,
+    "type": "Noun",
+    "root": "رب ب",
+    "image": "027-Rabb.jpg",
+    "example": {
+      "arabic": "اللهُ رَبِّي",
+      "pronunciation": "Allahu rabbee",
+      "meaning": "Allah is my Lord"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 28,
+    "arabic": "مَا",
+    "transliteration": "maa",
+    "translation": "what / that which",
+    "occurrences": 2154,
+    "type": "Particle",
+    "image": "028-maa.jpg",
+    "example": {
+      "arabic": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+      "pronunciation": "Laa a'budu maa ta'budoon",
+      "meaning": "I do not worship what you worship"
+    },
+    "difficult": true
+  },
+  {
+    "word_id": 29,
+    "arabic": "الصِّرَاط",
+    "transliteration": "'Aş-şiraat",
+    "translation": "the path",
+    "occurrences": 45,
+    "type": "Noun",
+    "root": "ص رط",
+    "image": "029-'As-siraat.jpg",
+    "example": {
+      "arabic": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      "pronunciation": "Ihdinas-siraatal-mustaqeem",
+      "meaning": "Guide us to the straight path"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 30,
+    "arabic": "الْمُسْتَقِيمَ",
+    "transliteration": "'Al-mustaqeem",
+    "translation": "the straight",
+    "occurrences": 37,
+    "type": "Noun",
+    "root": "قوم و",
+    "image": "030-'Al-mustaqeem.jpg",
+    "example": {
+      "arabic": "الصِّرَاطَ الْمُسْتَقِيم",
+      "pronunciation": "As-siraatal-mustaqeem",
+      "meaning": "The straight path"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 31,
+    "arabic": "الَّذِينَ",
+    "transliteration": "Al-lazeena",
+    "translation": "of those",
+    "occurrences": 1080,
+    "type": "Noun",
+    "image": "031-Al-lazeena.jpg",
+    "example": {
+      "arabic": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+      "pronunciation": "Siraatal-lazeena an'amta 'alayhim",
+      "meaning": "The path of those You have blessed"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 32,
+    "arabic": "غَيْر",
+    "transliteration": "ghayr",
+    "translation": "not (of)",
+    "occurrences": 147,
+    "type": "Noun",
+    "root": "غ ي ر",
+    "image": "032-ghayr.jpg",
+    "example": {
+      "arabic": "غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ",
+      "pronunciation": "Ghayril-maghdoobi 'alayhim",
+      "meaning": "Not of those who earned anger"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 33,
+    "arabic": "لا",
+    "transliteration": "laa",
+    "translation": "not",
+    "occurrences": 1687,
+    "type": "Particle",
+    "image": "033-laa.jpg",
+    "example": {
+      "arabic": "لَا إِلَهَ إِلَّا الله",
+      "pronunciation": "Laa ilaha illallah",
+      "meaning": "There is no god but Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 34,
+    "arabic": "الضَّالِّينَ",
+    "transliteration": "Ad-daalleena",
+    "translation": "those who go astray",
+    "occurrences": 14,
+    "type": "Noun",
+    "root": "ض ل ل",
+    "image": "034-Ad-daalleena.jpg",
+    "example": {
+      "arabic": "وَلَا الضَّالِّين",
+      "pronunciation": "Wa lad-daalleen",
+      "meaning": "Nor of those who go astray"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 35,
+    "arabic": "هِيَ",
+    "transliteration": "hiya",
+    "translation": "It; she",
+    "occurrences": 64,
+    "type": "Noun",
+    "image": "035-hiya.jpg",
+    "example": {
+      "arabic": "وَمَا أَدْرَاكَ مَا هِيَهْ",
+      "pronunciation": "Wa maa adraka maa hiya",
+      "meaning": "And what can make you know what it is?"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 36,
+    "arabic": "كِتاب",
+    "transliteration": "kitaab",
+    "translation": "a book",
+    "occurrences": 261,
+    "type": "Noun",
+    "root": "ك ت ب",
+    "image": "036-kitaab.jpg",
+    "example": {
+      "arabic": "هَذَا كِتَاب",
+      "pronunciation": "Haadha kitaab",
+      "meaning": "This is a book"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 37,
+    "arabic": "اَنْزَلْنَا",
+    "transliteration": "anzalna",
+    "translation": "We revealed",
+    "occurrences": 55,
+    "type": "Verb",
+    "root": "نزل",
+    "image": "037-anzalna.jpg",
+    "example": {
+      "arabic": "إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+      "pronunciation": "Innaa anzalnaahu fee laylatil-qadr",
+      "meaning": "Indeed, We revealed it on the Night of Decree"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 38,
+    "arabic": "اية",
+    "transliteration": "aayat",
+    "translation": "sign/verse",
+    "occurrences": 382,
+    "type": "Noun",
+    "image": "038-aayat.jpg",
+    "example": {
+      "arabic": "هَذِهِ آيَة",
+      "pronunciation": "Haadhihi aayah",
+      "meaning": "This is a sign/verse"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 39,
+    "arabic": "الْاَرْضِ",
+    "transliteration": "'Al-'ard",
+    "translation": "the earth",
+    "occurrences": 461,
+    "type": "Noun",
+    "root": "أرض",
+    "image": "039-'Al-'ard.jpg",
+    "example": {
+      "arabic": "فِي الْأَرْض",
+      "pronunciation": "Fil-'ard",
+      "meaning": "In the earth"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 40,
+    "arabic": "السَّمَاءِ",
+    "transliteration": "As-samaa'",
+    "translation": "the heaven",
+    "occurrences": 310,
+    "type": "Noun",
+    "root": "س م و",
+    "image": "040-As-samaa'.jpg",
+    "example": {
+      "arabic": "مِنَ السَّمَاء",
+      "pronunciation": "Minas-samaa'",
+      "meaning": "From the heaven"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 41,
+    "arabic": "اُولُوا",
+    "transliteration": "'uloo",
+    "translation": "those of..",
+    "occurrences": 43,
+    "type": "Noun",
+    "image": "041-'uloo.jpg",
+    "example": {
+      "arabic": "أُولُو الْأَلْبَاب",
+      "pronunciation": "Ulool-albaab",
+      "meaning": "Those of understanding"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 42,
+    "arabic": "لَوْ",
+    "transliteration": "Law",
+    "translation": "if",
+    "occurrences": 201,
+    "type": "Particle",
+    "image": "042-Law.jpg",
+    "example": {
+      "arabic": "لَوْ كَانَ هُنَا",
+      "pronunciation": "Law kaana hunaa",
+      "meaning": "If he were here"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 43,
+    "arabic": "ل",
+    "transliteration": "li",
+    "translation": "for",
+    "occurrences": 1361,
+    "type": "Particle",
+    "image": "043-li.jpg",
+    "example": {
+      "arabic": "هَذَا لَكَ",
+      "pronunciation": "Haadha laka",
+      "meaning": "This is for you"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 44,
+    "arabic": "مِنْ",
+    "transliteration": "min",
+    "translation": "from",
+    "occurrences": 3215,
+    "type": "Particle",
+    "image": "044-min.jpg",
+    "example": {
+      "arabic": "مِـنْ شَـرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+      "pronunciation": "Min sharril-waswaasil-khannaas",
+      "meaning": "From the evil of the sneaking whisperer"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 45,
+    "arabic": "عَنْ",
+    "transliteration": "'an",
+    "translation": "with",
+    "occurrences": 416,
+    "type": "Particle",
+    "image": "045-'an.jpg",
+    "example": {
+      "arabic": "رَضِيَ اللهُ عَنْه",
+      "pronunciation": "Radiyallahu 'anh",
+      "meaning": "May Allah be pleased with him"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 46,
+    "arabic": "لَقَدْ",
+    "transliteration": "laqad",
+    "translation": "certainly",
+    "occurrences": 406,
+    "type": "Particle",
+    "image": "046-laqad.jpg",
+    "example": {
+      "arabic": "لَقَدْ جِئْت",
+      "pronunciation": "Laqad ji't",
+      "meaning": "Certainly I came"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 47,
+    "arabic": "اَلْقُرْان",
+    "transliteration": "Al-Qur'aan",
+    "translation": "the Qur'an",
+    "occurrences": 70,
+    "type": "Noun",
+    "root": "قرأ",
+    "image": "047-Al-Qur'aan.jpg",
+    "example": {
+      "arabic": "هَذَا الْقُرْآن",
+      "pronunciation": "Haadhal-Qur'aan",
+      "meaning": "This is the Qur'an"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 48,
+    "arabic": "اِنْ",
+    "transliteration": "'in",
+    "translation": "if",
+    "occurrences": 691,
+    "type": "Particle",
+    "image": "048-'in.jpg",
+    "example": {
+      "arabic": "إِنْ تَنْصُرُوا الله",
+      "pronunciation": "In tansurullah",
+      "meaning": "If you help Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 49,
+    "arabic": "شَاءَ",
+    "transliteration": "shaa'a",
+    "translation": "wills",
+    "occurrences": 56,
+    "type": "Verb",
+    "root": "شيء",
+    "image": "049-shaa'a.jpg",
+    "example": {
+      "arabic": "شَاءَ الله",
+      "pronunciation": "Shaa'allah",
+      "meaning": "Allah willed"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 50,
+    "arabic": "إِنَّ",
+    "transliteration": "'inna",
+    "translation": "indeed",
+    "occurrences": 1534,
+    "type": "Particle",
+    "image": "050-'inna.jpg",
+    "example": {
+      "arabic": "إِنَّ اللهَ مَعَنَا",
+      "pronunciation": "Innal-laha ma'anaa",
+      "meaning": "Indeed, Allah is with us"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 51,
+    "arabic": "اِنَّمَا",
+    "transliteration": "'innamaa",
+    "translation": "only",
+    "occurrences": 145,
+    "type": "Particle",
+    "image": "051-'innamaa.jpg",
+    "example": {
+      "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّات",
+      "pronunciation": "Innamal-a'maalu bin-niyyaat",
+      "meaning": "Deeds are only judged by intentions"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 52,
+    "arabic": "عَمَل",
+    "transliteration": "'amal",
+    "translation": "deed",
+    "occurrences": 41,
+    "type": "Noun",
+    "root": "ع م ل",
+    "image": "052-'amal.jpg",
+    "example": {
+      "arabic": "هَذَا عَمَلٌ صَالِح",
+      "pronunciation": "Haadha 'amalun saalih",
+      "meaning": "This is a righteous deed"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 53,
+    "arabic": "ب",
+    "transliteration": "bi",
+    "translation": "in",
+    "occurrences": 510,
+    "type": "Particle",
+    "image": "053-bi.jpg",
+    "example": {
+      "arabic": "بِسْمِ الله",
+      "pronunciation": "Bismillah",
+      "meaning": "In the name of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 54,
+    "arabic": "فِى",
+    "transliteration": "fee",
+    "translation": "in/into",
+    "occurrences": 1684,
+    "type": "Particle",
+    "image": "054-fee.jpg",
+    "example": {
+      "arabic": "هُوَ فِي الْبَيْت",
+      "pronunciation": "Huwa fil-bayt",
+      "meaning": "He is in the house"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 55,
+    "arabic": "اَلسَّبِيل",
+    "transliteration": "As-sabeel",
+    "translation": "the way",
+    "occurrences": 176,
+    "type": "Noun",
+    "image": "055-As-sabeel.jpg",
+    "example": {
+      "arabic": "فِي سَبِيلِ الله",
+      "pronunciation": "Fee sabeelillah",
+      "meaning": "In the way of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 56,
+    "arabic": "عَلى",
+    "transliteration": "'alaa",
+    "translation": "on; upon",
+    "occurrences": 1423,
+    "type": "Particle",
+    "image": "056-'alaa.jpg",
+    "example": {
+      "arabic": "السَّلَامُ عَلَيْكُمْ",
+      "pronunciation": "As-salaamu 'alaykum",
+      "meaning": "Peace be upon you"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 57,
+    "arabic": "اَلَّذِى",
+    "transliteration": "'allazee",
+    "translation": "(the one) who",
+    "occurrences": 304,
+    "type": "Noun",
+    "image": "057-'allazee.jpg",
+    "example": {
+      "arabic": "الرَّجُلُ الَّذِي هُنَا",
+      "pronunciation": "Ar-rajulul-ladhee hunaa",
+      "meaning": "The man who is here"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 58,
+    "arabic": "أَيُّكُمْ",
+    "transliteration": "'ayyun",
+    "translation": "which",
+    "occurrences": 59,
+    "type": "Noun",
+    "image": "058-'ayyun.jpg",
+    "example": {
+      "arabic": "أَيُّكُمْ أَحْسَن؟",
+      "pronunciation": "Ayyukum ahsan?",
+      "meaning": "Which of you is best?"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 59,
+    "arabic": "اَحْسَن",
+    "transliteration": "'ahsan",
+    "translation": "best",
+    "occurrences": 36,
+    "type": "Noun",
+    "root": "ح س ن",
+    "image": "059-'ahsan.jpg",
+    "example": {
+      "arabic": "أَنْتَ أَحْسَن",
+      "pronunciation": "Anta ahsan",
+      "meaning": "You are best"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 60,
+    "arabic": "إلى",
+    "transliteration": "'ilaa",
+    "translation": "to",
+    "occurrences": 736,
+    "type": "Particle",
+    "image": "060-'ilaa.jpg",
+    "example": {
+      "arabic": "إِلَى الْبَيْت",
+      "pronunciation": "Ilaal-bayt",
+      "meaning": "To the house"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 61,
+    "arabic": "مَعَ",
+    "transliteration": "ma'a",
+    "translation": "with",
+    "occurrences": 163,
+    "type": "Particle",
+    "image": "061-ma'a.jpg",
+    "example": {
+      "arabic": "مَعَ أَصْدِقَائِي",
+      "pronunciation": "Ma'a asdiqaa'ee",
+      "meaning": "With my friends"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 62,
+    "arabic": "عِنْدَ",
+    "transliteration": "'inda",
+    "translation": "with",
+    "occurrences": 197,
+    "type": "Particle",
+    "image": "062-'inda.jpg",
+    "example": {
+      "arabic": "عِنْدَ أَصْدِقَائِي",
+      "pronunciation": "'Inda asdiqaa'ee",
+      "meaning": "With my friends"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 63,
+    "arabic": "الْإِنْسَان",
+    "transliteration": "Al-'insaan",
+    "translation": "the mankind",
+    "occurrences": 65,
+    "type": "Noun",
+    "image": "063-Al-'insaan.jpg",
+    "example": {
+      "arabic": "الْإِنْسَانُ هُنَا",
+      "pronunciation": "Al-'insaanu hunaa",
+      "meaning": "The mankind is here"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 64,
+    "arabic": "الا",
+    "transliteration": "'illaa",
+    "translation": "except",
+    "occurrences": 664,
+    "type": "Particle",
+    "image": "064-'illaa.jpg",
+    "example": {
+      "arabic": "إِلَّا الله",
+      "pronunciation": "'Illaa Allah",
+      "meaning": "Except Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 65,
+    "arabic": "آمَنُوا",
+    "transliteration": "'aamanoo",
+    "translation": "they believed",
+    "occurrences": 258,
+    "type": "Verb",
+    "root": "أمن",
+    "image": "065-'aamanoo.jpg",
+    "example": {
+      "arabic": "آمَنُوا بِالله",
+      "pronunciation": "'Aamanoo billaah",
+      "meaning": "They believed in Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 66,
+    "arabic": "الْحَقِّ",
+    "transliteration": "Al-haqq",
+    "translation": "the truth",
+    "occurrences": 247,
+    "type": "Noun",
+    "root": "ح ق ق",
+    "image": "066-Al-haqq.jpg",
+    "example": {
+      "arabic": "الْحَقُّ هُنَا",
+      "pronunciation": "Al-haqqu hunaa",
+      "meaning": "The truth is here"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 67,
+    "arabic": "اَوْ",
+    "transliteration": "aw",
+    "translation": "or",
+    "occurrences": 280,
+    "type": "Particle",
+    "image": "067-aw.jpg",
+    "example": {
+      "arabic": "أَوْ هُوَ هُنَا",
+      "pronunciation": "Aw huwa hunaa",
+      "meaning": "Or is he here?"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 68,
+    "arabic": "هُذَا",
+    "transliteration": "haazaa",
+    "translation": "this",
+    "occurrences": 225,
+    "type": "Noun",
+    "image": "068-haazaa.jpg",
+    "example": {
+      "arabic": "هُذَا كِتَاب",
+      "pronunciation": "Haazaa kitaab",
+      "meaning": "This is a book"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 69,
+    "arabic": "هذه",
+    "transliteration": "haazihee",
+    "translation": "this",
+    "occurrences": 47,
+    "type": "Noun",
+    "image": "069-haazihee.jpg",
+    "example": {
+      "arabic": "هَذِهِ كِتَاب",
+      "pronunciation": "Haazihee kitaab",
+      "meaning": "This is a book"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 70,
+    "arabic": "ذَلِكَ",
+    "transliteration": "zaalika",
+    "translation": "that",
+    "occurrences": 478,
+    "type": "Noun",
+    "image": "070-zaalika.jpg",
+    "example": {
+      "arabic": "ذَلِكَ كِتَاب",
+      "pronunciation": "Zaalika kitaab",
+      "meaning": "That is a book"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 71,
+    "arabic": "تِلُكَ",
+    "transliteration": "tilka",
+    "translation": "that/these",
+    "occurrences": 43,
+    "type": "Noun",
+    "image": "071-tilka.jpg",
+    "example": {
+      "arabic": "تِلُكَ كِتَاب",
+      "pronunciation": "Tilka kitaab",
+      "meaning": "That is a book"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 72,
+    "arabic": "هؤُلَاءِ",
+    "transliteration": "haa'ulaa'i",
+    "translation": "these",
+    "occurrences": 46,
+    "type": "Noun",
+    "image": "072-haa'ulaa'i.jpg",
+    "example": {
+      "arabic": "هؤُلَاءِ كِتَاب",
+      "pronunciation": "Haa'ulaa'i kitaab",
+      "meaning": "These are books"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 73,
+    "arabic": "أُولَبِكَ",
+    "transliteration": "'ulaa'ika",
+    "translation": "those",
+    "occurrences": 204,
+    "type": "Noun",
+    "image": "073-'ulaa'ika.jpg",
+    "example": {
+      "arabic": "أُولَبِكَ كِتَاب",
+      "pronunciation": "'Ulaa'ika kitaab",
+      "meaning": "Those are books"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 74,
+    "arabic": "إِذْ",
+    "transliteration": "'iz",
+    "translation": "when",
+    "occurrences": 239,
+    "type": "Particle",
+    "image": "074-'iz.jpg",
+    "example": {
+      "arabic": "إِذْ جَاءَ",
+      "pronunciation": "'Iz jaa'a",
+      "meaning": "When he came"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 75,
+    "arabic": "إذا",
+    "transliteration": "izaa",
+    "translation": "when",
+    "occurrences": 423,
+    "type": "Particle",
+    "image": "075-izaa.jpg",
+    "example": {
+      "arabic": "إِذَا جَاءَ نَصْرُ الله",
+      "pronunciation": "Idhaa jaa'a nasrullah",
+      "meaning": "When the victory of Allah comes"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 76,
+    "arabic": "جَاءَ",
+    "transliteration": "jaa'a",
+    "translation": "he came",
+    "occurrences": 171,
+    "type": "Verb",
+    "root": "ج يء",
+    "image": "076-jaa'a.jpg",
+    "example": {
+      "arabic": "جَاءَ هُنَا",
+      "pronunciation": "Jaa'a hunaa",
+      "meaning": "He came here"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 77,
+    "arabic": "اَلنَّاس",
+    "transliteration": "'annaas",
+    "translation": "the people",
+    "occurrences": 241,
+    "type": "Noun",
+    "image": "077-'annaas.jpg",
+    "example": {
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاس",
+      "pronunciation": "Qul a'oodhu bi rabbin-naas",
+      "meaning": "Say, I seek refuge in the Lord of the people"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 78,
+    "arabic": "فَعَلَ",
+    "transliteration": "fa'ala",
+    "translation": "he did",
+    "occurrences": 100,
+    "type": "Verb",
+    "root": "ف ع ل",
+    "image": "078-fa'ala.jpg",
+    "example": {
+      "arabic": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ",
+      "pronunciation": "Alam tara kayfa fa'ala rabbuka",
+      "meaning": "Have you not seen how your Lord did"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 79,
+    "arabic": "جَعَلَ",
+    "transliteration": "ja'ala",
+    "translation": "he made/he set",
+    "occurrences": 344,
+    "type": "Verb",
+    "root": "ج ع ل",
+    "image": "079-ja'ala.jpg",
+    "example": {
+      "arabic": "جَعَلَ لَكُمُ الْأَرْضَ فِرَاشًا",
+      "pronunciation": "Ja'ala lakumul-arda firaashaa",
+      "meaning": "He made the earth a couch for you"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 80,
+    "arabic": "فَتَحَ",
+    "transliteration": "fataha",
+    "translation": "he opened/he revealed",
+    "occurrences": 25,
+    "type": "Verb",
+    "root": "ف ت ح",
+    "image": "080-fataha.jpg",
+    "example": {
+      "arabic": "فَتَحَ اللهُ لَكَ",
+      "pronunciation": "Fatahal-lahu laka",
+      "meaning": "May Allah open (the way) for you"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 81,
+    "arabic": "قُلْ",
+    "transliteration": "qul",
+    "translation": "say",
+    "occurrences": 332,
+    "type": "Verb",
+    "root": "قول",
+    "image": "081-qul.jpg",
+    "example": {
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاس",
+      "pronunciation": "Qul a'oodhu bi rabbin-naas",
+      "meaning": "Say, I seek refuge in the Lord of the people"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 82,
+    "arabic": "اَحَد",
+    "transliteration": "'ahad",
+    "translation": "the One",
+    "occurrences": 74,
+    "type": "Noun",
+    "image": "082-'ahad.jpg",
+    "example": {
+      "arabic": "قُلْ هُوَ اللهُ أَحَد",
+      "pronunciation": "Qul huwal-lahu ahad",
+      "meaning": "Say, He is Allah, [who is] One"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 83,
+    "arabic": "لَمْ",
+    "transliteration": "lam",
+    "translation": "not",
+    "occurrences": 384,
+    "type": "Particle",
+    "image": "083-lam.jpg",
+    "difficult": false
+  },
+  {
+    "word_id": 84,
+    "arabic": "لَنْ",
+    "transliteration": "lan",
+    "translation": "never",
+    "occurrences": 106,
+    "type": "Particle",
+    "image": "084-lan.jpg",
+    "example": {
+      "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "pronunciation": "Lam yalid wa lam yoolad",
+      "meaning": "He neither begets nor is born"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 85,
+    "arabic": "نَصْرٍ",
+    "transliteration": "naşr",
+    "translation": "help",
+    "occurrences": 80,
+    "type": "Noun",
+    "root": "ن ص ر",
+    "image": "085-nasr.jpg",
+    "example": {
+      "arabic": "إِذَا جَاءَ نَصْرُ الله",
+      "pronunciation": "Idhaa jaa'a nasrullah",
+      "meaning": "When the help of Allah comes"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 86,
+    "arabic": "خَلَقَ",
+    "transliteration": "khalaqa",
+    "translation": "He created",
+    "occurrences": 237,
+    "type": "Verb",
+    "root": "خ ل ق",
+    "image": "086-khalaqa.jpg",
+    "example": {
+      "arabic": "خَلَقَ الْإِنْسَانَ",
+      "pronunciation": "Khalaqal-insaan",
+      "meaning": "He created man"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 87,
+    "arabic": "ذَكَرَ",
+    "transliteration": "zakara",
+    "translation": "he remembered",
+    "occurrences": 151,
+    "type": "Verb",
+    "root": "ذكر",
+    "image": "087-zakara.jpg",
+    "example": {
+      "arabic": "ذَكَرَ اللهَ",
+      "pronunciation": "Zakara Allah",
+      "meaning": "He remembered Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 88,
+    "arabic": "عَبَدَ",
+    "transliteration": "'abada",
+    "translation": "he worshipped",
+    "occurrences": 142,
+    "type": "Verb",
+    "root": "ع ب د",
+    "image": "088-'abada.jpg",
+    "example": {
+      "arabic": "عَبَدَ اللهَ",
+      "pronunciation": "'Abada Allah",
+      "meaning": "He worshipped Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 89,
+    "arabic": "شَيْء",
+    "transliteration": "shay',",
+    "translation": "thing",
+    "occurrences": 283,
+    "type": "Noun",
+    "root": "شيء",
+    "image": "089-shay'.jpg",
+    "example": {
+      "arabic": "عَلَى كُلِّ شَيْءٍ قَدِير",
+      "pronunciation": "'Alaa kulli shay'in qadeer",
+      "meaning": "Powerful over all things"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 90,
+    "arabic": "ضَرَبَ",
+    "transliteration": "daraba",
+    "translation": "he hit/he stroke",
+    "occurrences": 50,
+    "type": "Verb",
+    "root": "ضرب",
+    "image": "090-daraba.jpg",
+    "example": {
+      "arabic": "ضَرَبَ اللهُ عَدُوّه",
+      "pronunciation": "Daraba Allah 'aduwwahu",
+      "meaning": "He struck his enemy"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 91,
+    "arabic": "سَمِعَ",
+    "transliteration": "sami'a",
+    "translation": "he listened",
+    "occurrences": 98,
+    "type": "Verb",
+    "root": "س م ع",
+    "image": "091-sami'a.jpg",
+    "example": {
+      "arabic": "سَمِعَ اللهُ لِمَنْ حَمِدَه",
+      "pronunciation": "Sami'al-lahu liman hamidah",
+      "meaning": "Allah listens to the one who praises Him"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 92,
+    "arabic": "عَلِمَ",
+    "transliteration": "'alima",
+    "translation": "he knew",
+    "occurrences": 562,
+    "type": "Verb",
+    "root": "ع ل م",
+    "image": "092-'alima.jpg",
+    "example": {
+      "arabic": "عَلِمَ اللهُ كُلَّ شَيْءٍ",
+      "pronunciation": "'Alimal-lahu kulli shay'in",
+      "meaning": "Allah knows everything"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 93,
+    "arabic": "عَمِلَ",
+    "transliteration": "'amila",
+    "translation": "he did",
+    "occurrences": 318,
+    "type": "Verb",
+    "root": "ع م ل",
+    "image": "093-'amila.jpg",
+    "example": {
+      "arabic": "عَمِلَ اللهُ كُلَّ شَيْءٍ",
+      "pronunciation": "'Amilal-lahu kulli shay'in",
+      "meaning": "Allah did everything"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 94,
+    "arabic": "حديث",
+    "transliteration": "hadee",
+    "translation": "statement; story",
+    "occurrences": 23,
+    "type": "Noun",
+    "root": "ح د ث",
+    "image": "094-hadee.jpg",
+    "example": {
+      "arabic": "هَذَا حَدِيثٌ صَحِيح",
+      "pronunciation": "Haadha hadeethun saheeh",
+      "meaning": "This is a correct statement"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 95,
+    "arabic": "اله",
+    "transliteration": "ilaah",
+    "translation": "the God",
+    "occurrences": 145,
+    "type": "Noun",
+    "root": "أ ل ه",
+    "image": "095-ilaah.jpg",
+    "example": {
+      "arabic": "لَا إِلَهَ إِلَّا الله",
+      "pronunciation": "Laa ilaaha illallah",
+      "meaning": "There is no god but Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 96,
+    "arabic": "صدر",
+    "transliteration": "sadr",
+    "translation": "chest",
+    "occurrences": 44,
+    "type": "Noun",
+    "root": "ص د ر",
+    "image": "096-sadr.jpg",
+    "example": {
+      "arabic": "صَدْرُ الْإِنْسَان",
+      "pronunciation": "Sadru al-insaan",
+      "meaning": "The chest of the human"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 97,
+    "arabic": "ملك",
+    "transliteration": "malak",
+    "translation": "angel",
+    "occurrences": 88,
+    "type": "Noun",
+    "root": "م ل ك",
+    "image": "097-malak.jpg",
+    "example": {
+      "arabic": "مَلَكُ الله",
+      "pronunciation": "Malakul-lah",
+      "meaning": "The angel of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 98,
+    "arabic": "جنة",
+    "transliteration": "jinnah",
+    "translation": "Jinn",
+    "occurrences": 32,
+    "type": "Noun",
+    "root": "ج ن ن",
+    "image": "098-jinnah.jpg",
+    "example": {
+      "arabic": "جَنَّةُ الله",
+      "pronunciation": "Jannatul-lah",
+      "meaning": "The Jinn of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 99,
+    "arabic": "يا",
+    "transliteration": "yaa",
+    "translation": "O; oh",
+    "occurrences": 361,
+    "type": "Particle",
+    "image": "099-yaa.jpg",
+    "example": {
+      "arabic": "يَا أَيُّهَا النَّاس",
+      "pronunciation": "Yaa ayyuhal-naas",
+      "meaning": "O people"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 100,
+    "arabic": "قوم",
+    "transliteration": "Qawm",
+    "translation": "people",
+    "occurrences": 383,
+    "type": "Noun",
+    "root": "ق و م",
+    "image": "100-Qawm.jpg",
+    "example": {
+      "arabic": "يَا قَوْمِ اعْبُدُوا الله",
+      "pronunciation": "Yaa qawmi'-budul-lah",
+      "meaning": "O my people, worship Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 101,
+    "arabic": "ايها",
+    "transliteration": "ayyuhaa",
+    "translation": "O; oh",
+    "occurrences": 153,
+    "type": "Particle",
+    "image": "101-ayyuhaa.jpg",
+    "example": {
+      "arabic": "يَا أَيُّهَا النَّاس",
+      "pronunciation": "Yaa ayyuhal-naas",
+      "meaning": "O people"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 102,
+    "arabic": "ان",
+    "transliteration": "an",
+    "translation": "that",
+    "occurrences": 571,
+    "type": "Particle",
+    "image": "102-an.jpg",
+    "example": {
+      "arabic": "أُرِيدُ أَنْ أَتَعَلَّم",
+      "pronunciation": "Ureedu an ata'allam",
+      "meaning": "I want to (that I) learn"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 103,
+    "arabic": "ان",
+    "transliteration": "anna",
+    "translation": "that",
+    "occurrences": 359,
+    "type": "Particle",
+    "image": "103-anna.jpg",
+    "example": {
+      "arabic": "أَعْلَمُ أَنَّ اللهَ كَرِيم",
+      "pronunciation": "A'lamu anna-llaha kareem",
+      "meaning": "I know that Allah is generous"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 104,
+    "arabic": "محمد",
+    "transliteration": "Muhammad",
+    "translation": "Muhammad",
+    "occurrences": 4,
+    "type": "Noun",
+    "root": "ح م د",
+    "image": "104-Muhammad.jpg",
+    "example": {
+      "arabic": "مُحَمَّدٌ رَسُولُ الله",
+      "pronunciation": "Muhammadun Rasoolul-lah",
+      "meaning": "Muhammad is the Messenger of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 105,
+    "arabic": "رسول",
+    "transliteration": "Rasool",
+    "translation": "Messenger",
+    "occurrences": 332,
+    "type": "Noun",
+    "root": "ر س ل",
+    "image": "105-Rasool.jpg",
+    "example": {
+      "arabic": "رَسُولُ الله",
+      "pronunciation": "Rasoolul-lah",
+      "meaning": "The Messenger of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 106,
+    "arabic": "الصلوة",
+    "transliteration": "As-salat",
+    "translation": "the prayer",
+    "occurrences": 83,
+    "type": "Noun",
+    "image": "106-As-salat.jpg",
+    "example": {
+      "arabic": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْم",
+      "pronunciation": "As-salatu khayrun minan-nawm",
+      "meaning": "The prayer is better than sleep"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 107,
+    "arabic": "شريك",
+    "transliteration": "shareek",
+    "translation": "partner",
+    "occurrences": 40,
+    "type": "Noun",
+    "root": "ش ر ك",
+    "image": "107-shareek.jpg",
+    "example": {
+      "arabic": "لَا شَرِيكَ لَهُ",
+      "pronunciation": "Laa shareeka lahu",
+      "meaning": "He has no partner"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 108,
+    "arabic": "ماذا",
+    "transliteration": "maa'aa",
+    "translation": "what",
+    "occurrences": 27,
+    "type": "Particle",
+    "image": "108-maa'aa.jpg",
+    "example": {
+      "arabic": "مَاذَا تَفْعَلُ؟",
+      "pronunciation": "Maa'aa taf'alu?",
+      "meaning": "What are you doing?"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 109,
+    "arabic": "سبحن",
+    "transliteration": "subhaana",
+    "translation": "Glory",
+    "occurrences": 41,
+    "type": "Noun",
+    "root": "س ب ح",
+    "image": "109-subhaana.jpg",
+    "example": {
+      "arabic": "سُبْحَانَ الله",
+      "pronunciation": "Subhaanal-lah",
+      "meaning": "Glory be to Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 110,
+    "arabic": "العظيم",
+    "transliteration": "Al-azeem",
+    "translation": "The Great",
+    "occurrences": 107,
+    "type": "Noun",
+    "root": "ع ظ م",
+    "image": "110-Al-azeem.jpg",
+    "example": {
+      "arabic": "اللهُ الْعَظِيم",
+      "pronunciation": "Allahu Al-azeem",
+      "meaning": "Allah is the Great"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 111,
+    "arabic": "طيبات",
+    "transliteration": "tayyibaat",
+    "translation": "good things",
+    "occurrences": 46,
+    "type": "Noun",
+    "root": "ط ي ب",
+    "image": "111-tayyibaat.jpg",
+    "example": {
+      "arabic": "الطَّيِّبَاتُ لِلْمُؤْمِنِينَ",
+      "pronunciation": "At-tayyibaatu lil-mu'mineen",
+      "meaning": "Good things are for the believers"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 112,
+    "arabic": "سلام",
+    "transliteration": "salaam",
+    "translation": "Peace",
+    "occurrences": 42,
+    "type": "Noun",
+    "root": "س ل م",
+    "image": "112-salaam.jpg",
+    "example": {
+      "arabic": "السَّلَامُ عَلَيْكُمْ",
+      "pronunciation": "As-salaamu 'alaykum",
+      "meaning": "Peace be upon you"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 113,
+    "arabic": "النبى",
+    "transliteration": "an-nabi",
+    "translation": "The Prophet",
+    "occurrences": 75,
+    "type": "Noun",
+    "root": "ن ب أ",
+    "image": "113-an-nabi.jpg",
+    "example": {
+      "arabic": "النَّبِيُّ مُحَمَّدٌ",
+      "pronunciation": "An-nabiyyu Muhammadun",
+      "meaning": "The Prophet Muhammad"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 114,
+    "arabic": "رحمة",
+    "transliteration": "rahmah",
+    "translation": "(the) Mercy",
+    "occurrences": 114,
+    "type": "Noun",
+    "root": "ر ح م",
+    "image": "114-rahmah.jpg",
+    "example": {
+      "arabic": "رَحْمَةُ الله",
+      "pronunciation": "Rahmatul-lah",
+      "meaning": "The Mercy of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 115,
+    "arabic": "عباد",
+    "transliteration": "ibaad",
+    "translation": "slaves, servants",
+    "occurrences": 125,
+    "type": "Noun",
+    "root": "ع ب د",
+    "image": "115-ibaad.jpg",
+    "example": {
+      "arabic": "عِبَادُ الله",
+      "pronunciation": "Ibaadul-lah",
+      "meaning": "The slaves/servants of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 116,
+    "arabic": "سوف",
+    "transliteration": "sawfa",
+    "translation": "soon",
+    "occurrences": 42,
+    "type": "Particle",
+    "image": "116-sawfa.jpg",
+    "example": {
+      "arabic": "سَوْفَ أَذْهَبُ",
+      "pronunciation": "Sawfa adhhab",
+      "meaning": "I will go soon"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 117,
+    "arabic": "ابراهيم",
+    "transliteration": "ibraaheem",
+    "translation": "Ibrahim",
+    "occurrences": 69,
+    "type": "Noun",
+    "image": "117-ibraaheem.jpg",
+    "example": {
+      "arabic": "إِبْرَاهِيمُ رَسُولُ الله",
+      "pronunciation": "Ibraaheem Rasoolul-lah",
+      "meaning": "Ibrahim is the Messenger of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 118,
+    "arabic": "نفس",
+    "transliteration": "nafs",
+    "translation": "soul",
+    "occurrences": 293,
+    "type": "Noun",
+    "root": "ن ف س",
+    "image": "118-nafs.jpg",
+    "example": {
+      "arabic": "نَفْسُ الْإِنْسَان",
+      "pronunciation": "Nafsu al-insaan",
+      "meaning": "The soul of the human"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 119,
+    "arabic": "كثير",
+    "transliteration": "katheer",
+    "translation": "much",
+    "occurrences": 63,
+    "type": "Noun",
+    "root": "ك ث ر",
+    "image": "119-katheer.jpg",
+    "example": {
+      "arabic": "كَثِيرٌ مِنَ النَّاس",
+      "pronunciation": "Katheerun minan-naas",
+      "meaning": "Many of the people"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 120,
+    "arabic": "الذنوب",
+    "transliteration": "Az-Zunoob",
+    "translation": "the sins",
+    "occurrences": 39,
+    "type": "Noun",
+    "root": "ذ ن ب",
+    "image": "120-Az-Zunoob.jpg",
+    "example": {
+      "arabic": "الذُّنُوبُ كَثِيرَة",
+      "pronunciation": "Az-zunoobu katheerah",
+      "meaning": "The sins are many"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 121,
+    "arabic": "غفور",
+    "transliteration": "Ghafoor",
+    "translation": "Oft-Forgiving",
+    "occurrences": 91,
+    "type": "Noun",
+    "root": "غ ف ر",
+    "image": "121-Ghafoor.jpg",
+    "example": {
+      "arabic": "اللهُ غَفُورٌ رَحِيمٌ",
+      "pronunciation": "Allahu Ghafoorun Raheemun",
+      "meaning": "Allah is Oft-Forgiving, Most Merciful"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 122,
+    "arabic": "الدنيا",
+    "transliteration": "Ad-dunya",
+    "translation": "the world",
+    "occurrences": 115,
+    "type": "Noun",
+    "root": "د ن و",
+    "image": "122-Ad-dunya.jpg",
+    "example": {
+      "arabic": "حَيَاةُ الدُّنْيَا",
+      "pronunciation": "Hayaatud-dunya",
+      "meaning": "The life of the world"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 123,
+    "arabic": "الاخرة",
+    "transliteration": "Al-aakhirat",
+    "translation": "the Hereafter",
+    "occurrences": 115,
+    "type": "Noun",
+    "root": "أ خ ر",
+    "image": "123-Al-aakhirat.jpg",
+    "example": {
+      "arabic": "حَيَاةُ الْآخِرَةِ",
+      "pronunciation": "Hayaatul-aakhirah",
+      "meaning": "The life of the Hereafter"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 124,
+    "arabic": "عذاب",
+    "transliteration": "azaab",
+    "translation": "punishment",
+    "occurrences": 322,
+    "type": "Noun",
+    "root": "ع ذ ب",
+    "image": "124-azaab.jpg",
+    "example": {
+      "arabic": "عَذَابُ الله",
+      "pronunciation": "Azaabul-lah",
+      "meaning": "The punishment of Allah"
+    },
+    "difficult": false
+  },
+  {
+    "word_id": 125,
+    "arabic": "النار",
+    "transliteration": "An-naar",
+    "translation": "the Fire",
+    "occurrences": 145,
+    "type": "Noun",
+    "root": "ن و ر",
+    "image": "125-An-naar.jpg",
+    "example": {
+      "arabic": "النَّارُ حَرِيقٌ",
+      "pronunciation": "An-naar harriqun",
+      "meaning": "The Fire is burning"
+    },
+    "difficult": false
+  }
+]
