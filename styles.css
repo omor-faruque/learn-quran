@@ -199,9 +199,24 @@ body.memorization-page{
 .verse-pronunciation dt{ color:#111; font-weight:600; }
 .verse-pronunciation dd{ font-size:26px; font-weight:600; line-height:1.65; }
 .verse-audio{ margin-top:24px; font-family:'DM Sans', sans-serif; font-size:14px; }
-#verse-audio-controls:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
-#current-verse-audio{ width:min(100%, 360px); }
-#verse-audio-controls label{ display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+#verse-audio-controls:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:16px; border:1px solid #e8e8e8; border-radius:6px; background:#fafafa; }
+.verse-audio-play{ display:flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; padding:0; border:1px solid #ddd; border-radius:50%; background:#fff; color:#111; cursor:pointer; }
+.verse-audio-play svg{ width:18px; height:18px; fill:currentColor; }
+.verse-audio-play svg[hidden]{ display:none; }
+.verse-audio-timeline{ display:flex; align-items:center; flex:1 1 200px; gap:12px; min-width:0; color:#555; font-size:12px; font-variant-numeric:tabular-nums; }
+.verse-audio-timeline span{ min-width:32px; }
+.verse-audio-timeline span:last-child{ text-align:right; }
+#verse-audio-seek, #verse-audio-volume{ height:4px; margin:0; accent-color:#111; cursor:pointer; }
+#verse-audio-seek{ flex:1; min-width:50px; }
+#verse-audio-seek:disabled{ cursor:default; }
+.verse-audio-volume{ display:flex; align-items:center; gap:8px; color:#555; }
+.verse-audio-volume .guide-icon{ width:17px; height:17px; }
+#verse-audio-volume{ width:64px; }
+.verse-audio-loop{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:0 12px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#555; font:500 13px 'DM Sans', sans-serif; cursor:pointer; }
+.verse-audio-loop .guide-icon{ width:16px; height:16px; }
+.verse-audio-loop[aria-pressed="true"]{ border-color:#111; background:#ededed; color:#111; }
+.verse-audio-play:hover, .verse-audio-loop:hover{ border-color:#111; color:#111; }
+.verse-audio-play:focus-visible, .verse-audio-loop:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
 #verse-audio-status{ margin:10px 0 0; }
 #current-verse-status{ font-family:'DM Sans', sans-serif; font-size:14px; line-height:1.6; }
 @media (max-width:760px){

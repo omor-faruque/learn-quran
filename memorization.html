@@ -53,9 +53,25 @@
 				<div><dt>English Translation</dt><dd id="current-verse-translation" lang="en"></dd></div>
 			</dl>
 			<div class="verse-audio">
-				<div id="verse-audio-controls">
-					<audio id="current-verse-audio" controls preload="none" aria-label="Verse recitation"></audio>
-					<label><input id="verse-audio-loop" type="checkbox"> Repeat this verse</label>
+				<div id="verse-audio-controls" role="group" aria-label="Verse audio">
+					<audio id="current-verse-audio" preload="none"></audio>
+					<button id="verse-audio-play" class="verse-audio-play" type="button" aria-label="Play verse" title="Play verse">
+						<svg class="verse-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+						<svg class="verse-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+					</button>
+					<div class="verse-audio-timeline">
+						<span id="verse-audio-elapsed">0:00</span>
+						<input id="verse-audio-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek verse audio" aria-valuetext="0:00" disabled>
+						<span id="verse-audio-duration">--:--</span>
+					</div>
+					<div class="verse-audio-volume">
+						<svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg>
+						<input id="verse-audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Verse audio volume">
+					</div>
+					<button id="verse-audio-loop" class="verse-audio-loop" type="button" aria-pressed="false">
+						<svg class="guide-icon" aria-hidden="true"><use href="#icon-repeat"/></svg>
+						<span>Repeat this verse</span>
+					</button>
 				</div>
 				<p id="verse-audio-status" role="status" hidden></p>
 			</div>

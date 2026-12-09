@@ -8,6 +8,11 @@ const verseAudio = document.getElementById('current-verse-audio');
 const verseAudioControls = document.getElementById('verse-audio-controls');
 const verseAudioStatus = document.getElementById('verse-audio-status');
 const verseAudioLoop = document.getElementById('verse-audio-loop');
+const verseAudioPlay = document.getElementById('verse-audio-play');
+const verseAudioSeek = document.getElementById('verse-audio-seek');
+const verseAudioVolume = document.getElementById('verse-audio-volume');
+const verseAudioElapsed = document.getElementById('verse-audio-elapsed');
+const verseAudioDuration = document.getElementById('verse-audio-duration');
 let memorySurahs = [];
 let memoryVerses = [];
 let verseLocations = [];
@@ -17,6 +22,31 @@ function getVerseKey(verse){
   return typeof verse.reference === 'string' && verse.reference.trim()
     ? verse.reference.trim()
     : verse.arabic.trim();
+}
+
+function formatAudioTime(seconds){
+  const total = Math.floor(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+function updateAudioProgress(){
+  const hasDuration = Number.isFinite(verseAudio.duration) && verseAudio.duration > 0;
+  const currentTime = Number.isFinite(verseAudio.currentTime) ? verseAudio.currentTime : 0;
+  verseAudioSeek.disabled = !hasDuration;
+  verseAudioSeek.max = hasDuration ? String(verseAudio.duration) : '1';
+  verseAudioSeek.value = hasDuration ? String(currentTime) : '0';
+  verseAudioSeek.setAttribute('aria-valuetext', formatAudioTime(currentTime));
+  verseAudioElapsed.textContent = formatAudioTime(currentTime);
+  verseAudioDuration.textContent = hasDuration ? formatAudioTime(verseAudio.duration) : '--:--';
+}
+
+function updateAudioPlayback(){
+  const playing = !verseAudio.paused && !verseAudio.ended;
+  const label = playing ? 'Pause verse' : 'Play verse';
+  verseAudioPlay.setAttribute('aria-label', label);
+  verseAudioPlay.title = label;
+  verseAudioPlay.querySelector('.verse-play-icon').hidden = playing;
+  verseAudioPlay.querySelector('.verse-pause-icon').hidden = !playing;
 }
 
 function renderMemoryVerse(){
@@ -39,6 +69,8 @@ function renderMemoryVerse(){
   verseAudioControls.hidden = !audioUrl;
   verseAudioStatus.textContent = audioUrl ? '' : 'Audio is not available for this verse.';
   verseAudioStatus.hidden = !!audioUrl;
+  updateAudioPlayback();
+  updateAudioProgress();
   const location = verseLocations[currentVerseIndex];
   surahSelect.value = String(location.surahIndex);
   if(verseSelect.dataset.surahIndex !== String(location.surahIndex)){
@@ -65,9 +97,35 @@ function changeMemoryVerse(direction){
 
 previousVerseButton.addEventListener('click', () => changeMemoryVerse(-1));
 nextVerseButton.addEventListener('click', () => changeMemoryVerse(1));
-verseAudioLoop.addEventListener('change', () => {
-  verseAudio.loop = verseAudioLoop.checked;
+verseAudioLoop.addEventListener('click', () => {
+  verseAudio.loop = !verseAudio.loop;
+  verseAudioLoop.setAttribute('aria-pressed', String(verseAudio.loop));
 });
+verseAudioPlay.addEventListener('click', async () => {
+  if(!verseAudio.paused){
+    verseAudio.pause();
+    return;
+  }
+  const audioUrl = verseAudio.getAttribute('src');
+  verseAudioStatus.hidden = true;
+  try{
+    await verseAudio.play();
+  } catch(err){
+    if(err.name === 'AbortError' || verseAudio.getAttribute('src') !== audioUrl) return;
+    console.error('Failed to play verse audio', err);
+    verseAudioStatus.textContent = 'Could not play the verse audio. Please try again later.';
+    verseAudioStatus.hidden = false;
+  }
+});
+verseAudioSeek.addEventListener('input', () => {
+  verseAudio.currentTime = Number(verseAudioSeek.value);
+  updateAudioProgress();
+});
+verseAudioVolume.addEventListener('input', () => {
+  verseAudio.volume = Number(verseAudioVolume.value);
+});
+['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, updateAudioPlayback));
+['timeupdate', 'durationchange', 'loadedmetadata', 'emptied'].forEach(event => verseAudio.addEventListener(event, updateAudioProgress));
 verseAudio.addEventListener('error', () => {
   if(!verseAudio.getAttribute('src')) return;
   verseAudioStatus.textContent = 'Could not load the verse audio. Please try again later.';
