@@ -4,6 +4,10 @@ const previousVerseButton = document.getElementById('memory-verse-prev');
 const nextVerseButton = document.getElementById('memory-verse-next');
 const surahSelect = document.getElementById('memory-surah-select');
 const verseSelect = document.getElementById('memory-verse-select');
+const verseAudio = document.getElementById('current-verse-audio');
+const verseAudioControls = document.getElementById('verse-audio-controls');
+const verseAudioStatus = document.getElementById('verse-audio-status');
+const verseAudioLoop = document.getElementById('verse-audio-loop');
 let memorySurahs = [];
 let memoryVerses = [];
 let verseLocations = [];
@@ -24,6 +28,17 @@ function renderMemoryVerse(){
   reference.textContent = typeof verse.reference === 'string' ? verse.reference.trim() : '';
   reference.href = typeof verse.link === 'string' ? verse.link.trim() : '';
   reference.hidden = !reference.textContent || !reference.href;
+  const audioUrl = typeof verse.audio === 'string' ? verse.audio.trim() : '';
+  verseAudio.pause();
+  if(audioUrl){
+    verseAudio.src = audioUrl;
+  } else {
+    verseAudio.removeAttribute('src');
+    verseAudio.load();
+  }
+  verseAudioControls.hidden = !audioUrl;
+  verseAudioStatus.textContent = audioUrl ? '' : 'Audio is not available for this verse.';
+  verseAudioStatus.hidden = !!audioUrl;
   const location = verseLocations[currentVerseIndex];
   surahSelect.value = String(location.surahIndex);
   if(verseSelect.dataset.surahIndex !== String(location.surahIndex)){
@@ -50,6 +65,14 @@ function changeMemoryVerse(direction){
 
 previousVerseButton.addEventListener('click', () => changeMemoryVerse(-1));
 nextVerseButton.addEventListener('click', () => changeMemoryVerse(1));
+verseAudioLoop.addEventListener('change', () => {
+  verseAudio.loop = verseAudioLoop.checked;
+});
+verseAudio.addEventListener('error', () => {
+  if(!verseAudio.getAttribute('src')) return;
+  verseAudioStatus.textContent = 'Could not load the verse audio. Please try again later.';
+  verseAudioStatus.hidden = false;
+});
 surahSelect.addEventListener('change', () => {
   const surahIndex = Number(surahSelect.value);
   const firstVerseIndex = verseLocations.findIndex(location => location.surahIndex === surahIndex);

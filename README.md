@@ -31,6 +31,7 @@ Memorization improves when repetition is structured. This app helps you:
 - Search and jump:
   - Exact transliteration-translation match
   - Numeric jump (example: entering 45 jumps to the 45th word)
+- Memorization page: listen to the current verse and optionally repeat it.
 
 ## Project Structure
 
@@ -88,6 +89,12 @@ Then open:
 3. Click Apply.
 4. Answer each multiple-choice prompt.
 5. Review score and restart as needed.
+
+### Memorization
+
+Select a verse on the Memorization & Mind page and use the audio player to listen.
+Enable "Repeat this verse" to loop the current recitation. Audio streams from the
+URLs in `data/quran.json` and requires an internet connection.
 
 ## Data Format
 

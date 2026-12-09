@@ -52,6 +52,13 @@
 				<div class="verse-pronunciation"><dt>Pronunciation</dt><dd id="current-verse-pronunciation"></dd></div>
 				<div><dt>English Translation</dt><dd id="current-verse-translation" lang="en"></dd></div>
 			</dl>
+			<div class="verse-audio">
+				<div id="verse-audio-controls">
+					<audio id="current-verse-audio" controls preload="none" aria-label="Verse recitation"></audio>
+					<label><input id="verse-audio-loop" type="checkbox"> Repeat this verse</label>
+				</div>
+				<p id="verse-audio-status" role="status" hidden></p>
+			</div>
 		</div>
 	</section>
 
