@@ -212,11 +212,12 @@ body.memorization-page{
 .verse-audio-volume{ display:flex; align-items:center; gap:8px; color:#555; }
 .verse-audio-volume .guide-icon{ width:17px; height:17px; }
 #verse-audio-volume{ width:64px; }
-.verse-audio-loop{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:0 12px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#555; font:500 13px 'DM Sans', sans-serif; cursor:pointer; }
-.verse-audio-loop .guide-icon{ width:16px; height:16px; }
-.verse-audio-loop[aria-pressed="true"]{ border-color:#111; background:#ededed; color:#111; }
-.verse-audio-play:hover, .verse-audio-loop:hover{ border-color:#111; color:#111; }
-.verse-audio-play:focus-visible, .verse-audio-loop:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
+.verse-audio-repeat, #verse-repeat-range:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.verse-audio-repeat{ color:#555; font-size:12px; }
+.verse-audio-repeat select{ height:36px; padding:0 8px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#111; font:12px 'DM Sans', sans-serif; }
+#verse-repeat-from, #verse-repeat-to{ width:55px; }
+.verse-audio-play:hover{ border-color:#111; color:#111; }
+.verse-audio-play:focus-visible, .verse-audio-repeat select:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
 #verse-audio-status{ margin:10px 0 0; }
 #current-verse-status{ font-family:'DM Sans', sans-serif; font-size:14px; line-height:1.6; }
 @media (max-width:760px){

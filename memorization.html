@@ -68,10 +68,20 @@
 						<svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg>
 						<input id="verse-audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Verse audio volume">
 					</div>
-					<button id="verse-audio-loop" class="verse-audio-loop" type="button" aria-pressed="false">
-						<svg class="guide-icon" aria-hidden="true"><use href="#icon-repeat"/></svg>
-						<span>Repeat this verse</span>
-					</button>
+					<div class="verse-audio-repeat">
+						<label for="verse-repeat-mode">Repeat</label>
+						<select id="verse-repeat-mode">
+							<option value="off">Off</option>
+							<option value="single">Single Verse</option>
+							<option value="range">Verse Range</option>
+						</select>
+						<div id="verse-repeat-range" hidden>
+							<label for="verse-repeat-from">From</label>
+							<select id="verse-repeat-from"></select>
+							<label for="verse-repeat-to">To</label>
+							<select id="verse-repeat-to"></select>
+						</div>
+					</div>
 				</div>
 				<p id="verse-audio-status" role="status" hidden></p>
 			</div>

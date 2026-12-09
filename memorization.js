@@ -7,7 +7,10 @@ const verseSelect = document.getElementById('memory-verse-select');
 const verseAudio = document.getElementById('current-verse-audio');
 const verseAudioControls = document.getElementById('verse-audio-controls');
 const verseAudioStatus = document.getElementById('verse-audio-status');
-const verseAudioLoop = document.getElementById('verse-audio-loop');
+const verseRepeatMode = document.getElementById('verse-repeat-mode');
+const verseRepeatRange = document.getElementById('verse-repeat-range');
+const verseRepeatFrom = document.getElementById('verse-repeat-from');
+const verseRepeatTo = document.getElementById('verse-repeat-to');
 const verseAudioPlay = document.getElementById('verse-audio-play');
 const verseAudioSeek = document.getElementById('verse-audio-seek');
 const verseAudioVolume = document.getElementById('verse-audio-volume');
@@ -17,6 +20,7 @@ let memorySurahs = [];
 let memoryVerses = [];
 let verseLocations = [];
 let currentVerseIndex = 0;
+let rangeNeedsStart = true;
 
 function getVerseKey(verse){
   return typeof verse.reference === 'string' && verse.reference.trim()
@@ -75,6 +79,8 @@ function renderMemoryVerse(){
   surahSelect.value = String(location.surahIndex);
   if(verseSelect.dataset.surahIndex !== String(location.surahIndex)){
     populateVerseSelect(location.surahIndex);
+    populateRepeatRange(location.surahIndex, location.verseIndex);
+    rangeNeedsStart = true;
   }
   verseSelect.value = String(location.verseIndex);
   document.getElementById('memory-verse-position').textContent = `${currentVerseIndex + 1} / ${memoryVerses.length}`;
@@ -91,21 +97,15 @@ function renderMemoryVerse(){
 
 function changeMemoryVerse(direction){
   if(!memoryVerses.length) return;
+  rangeNeedsStart = true;
   currentVerseIndex = Math.max(0, Math.min(memoryVerses.length - 1, currentVerseIndex + direction));
   renderMemoryVerse();
 }
 
 previousVerseButton.addEventListener('click', () => changeMemoryVerse(-1));
 nextVerseButton.addEventListener('click', () => changeMemoryVerse(1));
-verseAudioLoop.addEventListener('click', () => {
-  verseAudio.loop = !verseAudio.loop;
-  verseAudioLoop.setAttribute('aria-pressed', String(verseAudio.loop));
-});
-verseAudioPlay.addEventListener('click', async () => {
-  if(!verseAudio.paused){
-    verseAudio.pause();
-    return;
-  }
+async function playVerseAudio(){
+  if(!verseAudio.getAttribute('src')) return;
   const audioUrl = verseAudio.getAttribute('src');
   verseAudioStatus.hidden = true;
   try{
@@ -116,6 +116,54 @@ verseAudioPlay.addEventListener('click', async () => {
     verseAudioStatus.textContent = 'Could not play the verse audio. Please try again later.';
     verseAudioStatus.hidden = false;
   }
+}
+
+function goToRangeStart(){
+  const surahIndex = verseLocations[currentVerseIndex].surahIndex;
+  const verseIndex = Number(verseRepeatFrom.value);
+  currentVerseIndex = verseLocations.find(location => location.surahIndex === surahIndex && location.verseIndex === verseIndex).globalIndex;
+  rangeNeedsStart = false;
+  renderMemoryVerse();
+}
+
+verseRepeatMode.addEventListener('change', () => {
+  verseAudio.loop = verseRepeatMode.value === 'single';
+  verseRepeatRange.hidden = verseRepeatMode.value !== 'range';
+  if(verseRepeatMode.value === 'range'){
+    const location = verseLocations[currentVerseIndex];
+    populateRepeatRange(location.surahIndex, location.verseIndex);
+    rangeNeedsStart = true;
+    if(!verseAudio.paused){
+      goToRangeStart();
+      playVerseAudio();
+    }
+  }
+});
+verseRepeatFrom.addEventListener('change', () => {
+  updateRepeatRange();
+  rangeNeedsStart = true;
+  if(!verseAudio.paused){
+    goToRangeStart();
+    playVerseAudio();
+  }
+});
+verseRepeatTo.addEventListener('change', () => {
+  if(verseAudio.paused){
+    rangeNeedsStart = true;
+  } else if(verseLocations[currentVerseIndex].verseIndex > Number(verseRepeatTo.value)){
+    goToRangeStart();
+    playVerseAudio();
+  }
+});
+verseAudioPlay.addEventListener('click', () => {
+  if(!verseAudio.paused){
+    verseAudio.pause();
+    return;
+  }
+  if(verseRepeatMode.value === 'range' && rangeNeedsStart){
+    goToRangeStart();
+  }
+  playVerseAudio();
 });
 verseAudioSeek.addEventListener('input', () => {
   verseAudio.currentTime = Number(verseAudioSeek.value);
@@ -126,6 +174,17 @@ verseAudioVolume.addEventListener('input', () => {
 });
 ['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, updateAudioPlayback));
 ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied'].forEach(event => verseAudio.addEventListener(event, updateAudioProgress));
+verseAudio.addEventListener('ended', () => {
+  if(verseRepeatMode.value !== 'range') return;
+  const location = verseLocations[currentVerseIndex];
+  if(location.verseIndex >= Number(verseRepeatTo.value)){
+    goToRangeStart();
+  } else {
+    currentVerseIndex += 1;
+    renderMemoryVerse();
+  }
+  playVerseAudio();
+});
 verseAudio.addEventListener('error', () => {
   if(!verseAudio.getAttribute('src')) return;
   verseAudioStatus.textContent = 'Could not load the verse audio. Please try again later.';
@@ -135,6 +194,7 @@ surahSelect.addEventListener('change', () => {
   const surahIndex = Number(surahSelect.value);
   const firstVerseIndex = verseLocations.findIndex(location => location.surahIndex === surahIndex);
   if(firstVerseIndex >= 0){
+    rangeNeedsStart = true;
     currentVerseIndex = firstVerseIndex;
     renderMemoryVerse();
   }
@@ -144,6 +204,7 @@ verseSelect.addEventListener('change', () => {
   const verseIndex = Number(verseSelect.value);
   const location = verseLocations.find(item => item.surahIndex === surahIndex && item.verseIndex === verseIndex);
   if(location){
+    rangeNeedsStart = true;
     currentVerseIndex = location.globalIndex;
     renderMemoryVerse();
   }
@@ -172,6 +233,29 @@ function populateVerseSelect(surahIndex){
   verseSelect.replaceChildren(fragment);
   verseSelect.dataset.surahIndex = String(surahIndex);
   verseSelect.disabled = !memorySurahs[surahIndex].verses.length;
+}
+
+function populateRepeatRange(surahIndex, verseIndex){
+  [verseRepeatFrom, verseRepeatTo].forEach(select => {
+    const fragment = document.createDocumentFragment();
+    memorySurahs[surahIndex].verses.forEach((verse, index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = String(verse.verse ?? index + 1);
+      fragment.appendChild(option);
+    });
+    select.replaceChildren(fragment);
+    select.value = String(verseIndex);
+  });
+  updateRepeatRange();
+}
+
+function updateRepeatRange(){
+  const from = Number(verseRepeatFrom.value);
+  if(Number(verseRepeatTo.value) < from) verseRepeatTo.value = String(from);
+  Array.from(verseRepeatTo.options).forEach(option => {
+    option.disabled = Number(option.value) < from;
+  });
 }
 
 async function loadMemoryVerse(){
