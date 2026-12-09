@@ -31,7 +31,7 @@ Memorization improves when repetition is structured. This app helps you:
 - Search and jump:
   - Exact transliteration-translation match
   - Numeric jump (example: entering 45 jumps to the 45th word)
-- Memorization page: listen to a verse and repeat it or a range within the same surah.
+- Memorization page: control playback speed and scope, and repeat verses or ranges.
 
 ## Project Structure
 
@@ -92,12 +92,14 @@ Then open:
 
 ### Memorization
 
-Select a verse on the Memorization & Mind page and use the audio player to listen.
-Choose Single Verse to repeat the current recitation, or Verse Range to repeat a
-sequence within the selected surah. A new range starts and ends at the current
-verse; adjust From and To as needed. Changing verses manually pauses playback;
-press Play to start the selected range from From. Pause keeps your place, while
-Stop resets playback; the next Play starts a range from From. Audio streams from the URLs in
+Select a verse on the Memorization & Mind page and use Play Scope to listen to
+that verse, the full surah, or from the current verse to the end of the surah or
+Quran. Repeat overrides Play Scope: Single Verse repeats indefinitely, while
+Verse Range plays a sequence within the selected surah for the selected number
+of total plays or infinitely. A new range starts and ends at the current verse;
+adjust From and To as needed. Changing verses manually pauses playback. Pause
+keeps your place, while Stop resets playback; the next Play starts a range from
+From or a full surah from its first verse. Audio streams from the URLs in
 `data/quran.json` and requires an internet connection.
 
 ## Data Format

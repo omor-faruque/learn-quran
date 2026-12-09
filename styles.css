@@ -199,26 +199,33 @@ body.memorization-page{
 .verse-pronunciation dt{ color:#111; font-weight:600; }
 .verse-pronunciation dd{ font-size:26px; font-weight:600; line-height:1.65; }
 .verse-audio{ margin-top:24px; font-family:'DM Sans', sans-serif; font-size:14px; }
-#verse-audio-controls:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:16px; border:1px solid #e8e8e8; border-radius:6px; background:#fafafa; }
-.verse-audio-actions{ display:flex; align-items:center; gap:8px; }
-.verse-audio-button{ display:flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; padding:0; border:1px solid #ddd; border-radius:50%; background:#fff; color:#111; cursor:pointer; }
+#verse-audio-controls:not([hidden]){ padding:16px; border:1px solid #e8e8e8; border-radius:6px; background:#fafafa; }
+.verse-audio-main{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.verse-audio-actions{ display:flex; align-items:center; gap:5px; }
+.verse-audio-button{ display:flex; align-items:center; justify-content:center; flex:none; width:36px; height:36px; padding:0; border:1px solid #ddd; border-radius:50%; background:#fff; color:#111; cursor:pointer; }
 .verse-audio-button svg{ width:18px; height:18px; fill:currentColor; }
 .verse-audio-button svg[hidden]{ display:none; }
-.verse-audio-timeline{ display:flex; align-items:center; flex:1 1 200px; gap:12px; min-width:0; color:#555; font-size:12px; font-variant-numeric:tabular-nums; }
+.verse-audio-button:disabled{ opacity:0.35; cursor:default; }
+.verse-audio-timeline{ display:flex; align-items:center; flex:1 1 180px; gap:12px; min-width:min(100%, 180px); color:#555; font-size:12px; font-variant-numeric:tabular-nums; }
 .verse-audio-timeline span{ min-width:32px; }
 .verse-audio-timeline span:last-child{ text-align:right; }
 #verse-audio-seek, #verse-audio-volume{ height:4px; margin:0; accent-color:#111; cursor:pointer; }
 #verse-audio-seek{ flex:1; min-width:50px; }
 #verse-audio-seek:disabled{ cursor:default; }
-.verse-audio-volume{ display:flex; align-items:center; gap:8px; color:#555; }
+.verse-audio-volume{ display:flex; align-items:center; gap:4px; color:#555; }
 .verse-audio-volume .guide-icon{ width:17px; height:17px; }
-#verse-audio-volume{ width:64px; }
-.verse-audio-repeat, #verse-repeat-range:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.verse-audio-repeat{ color:#555; font-size:12px; }
-.verse-audio-repeat select{ height:36px; padding:0 8px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#111; font:12px 'DM Sans', sans-serif; }
-#verse-repeat-from, #verse-repeat-to{ width:55px; }
-.verse-audio-button:hover{ border-color:#111; color:#111; }
-.verse-audio-button:focus-visible, .verse-audio-repeat select:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
+.verse-audio-volume button{ display:flex; align-items:center; justify-content:center; width:28px; height:36px; padding:0; border:0; background:transparent; color:#555; cursor:pointer; }
+.verse-audio-muted-mark{ display:none; }
+.verse-audio-volume button[aria-pressed="true"] .verse-audio-muted-mark{ display:block; }
+#verse-audio-volume{ width:48px; }
+.verse-audio-setting, #verse-repeat-range:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:#555; font-size:12px; }
+.verse-audio-setting select, #verse-repeat-range select{ height:36px; padding:0 8px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#111; font:12px 'DM Sans', sans-serif; }
+#verse-audio-scope{ max-width:188px; }
+#verse-repeat-from, #verse-repeat-to{ width:65px; }
+#verse-range-area:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid #e8e8e8; }
+#verse-repeat-toggle{ min-height:36px; padding:0 10px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#555; font:12px 'DM Sans', sans-serif; cursor:pointer; }
+.verse-audio-button:hover:not(:disabled), #verse-repeat-toggle:hover{ border-color:#111; color:#111; }
+.verse-audio-button:focus-visible, .verse-audio-volume button:focus-visible, .verse-audio-setting select:focus-visible, #verse-repeat-range select:focus-visible, #verse-repeat-toggle:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
 #verse-audio-status{ margin:10px 0 0; }
 #current-verse-status{ font-family:'DM Sans', sans-serif; font-size:14px; line-height:1.6; }
 @media (max-width:760px){

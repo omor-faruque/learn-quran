@@ -54,37 +54,75 @@
 			</dl>
 			<div class="verse-audio">
 				<div id="verse-audio-controls" role="group" aria-label="Verse audio">
-					<audio id="current-verse-audio" preload="none"></audio>
-					<div class="verse-audio-actions">
-						<button id="verse-audio-play" class="verse-audio-button" type="button" aria-label="Play verse" title="Play verse">
-							<svg class="verse-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-							<svg class="verse-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
-						</button>
-						<button id="verse-audio-stop" class="verse-audio-button" type="button" aria-label="Stop verse" title="Stop verse">
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>
-						</button>
+					<audio id="current-verse-audio" preload="metadata"></audio>
+					<div class="verse-audio-main">
+						<div class="verse-audio-actions">
+							<button id="verse-audio-play" class="verse-audio-button" type="button" aria-label="Play verse" title="Play verse">
+								<svg class="verse-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+								<svg class="verse-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+							</button>
+							<button id="verse-audio-stop" class="verse-audio-button" type="button" aria-label="Stop verse" title="Stop verse">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>
+							</button>
+							<button id="verse-audio-prev" class="verse-audio-button" type="button" aria-label="Previous verse" title="Previous verse" disabled>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm13 0v14L9 12z"/></svg>
+							</button>
+							<button id="verse-audio-next" class="verse-audio-button" type="button" aria-label="Next verse" title="Next verse" disabled>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg>
+							</button>
+						</div>
+						<div class="verse-audio-timeline">
+							<span id="verse-audio-elapsed">0:00</span>
+							<input id="verse-audio-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek verse audio" aria-valuetext="0:00" disabled>
+							<span id="verse-audio-duration">--:--</span>
+						</div>
+						<div class="verse-audio-setting">
+							<label for="verse-audio-speed">Speed</label>
+							<select id="verse-audio-speed">
+								<option value="0.75">0.75x</option>
+								<option value="1" selected>1x</option>
+								<option value="1.25">1.25x</option>
+								<option value="1.5">1.5x</option>
+							</select>
+						</div>
+						<div class="verse-audio-volume">
+							<button id="verse-audio-mute" type="button" aria-label="Mute audio" aria-pressed="false" title="Mute audio">
+								<svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/><path class="verse-audio-muted-mark" d="M4 4l16 16"/></svg>
+							</button>
+							<input id="verse-audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Verse audio volume">
+						</div>
+						<div class="verse-audio-setting">
+							<label for="verse-audio-scope">Play Scope</label>
+							<select id="verse-audio-scope">
+								<option value="verse">This Verse</option>
+								<option value="surah">Full Surah</option>
+								<option value="surah-end">From Here to End of Surah</option>
+								<option value="quran-end">From Here to End of Quran</option>
+							</select>
+						</div>
+						<div class="verse-audio-setting">
+							<label for="verse-repeat-mode">Repeat</label>
+							<select id="verse-repeat-mode">
+								<option value="off">Off</option>
+								<option value="single">Single Verse</option>
+								<option value="range">Verse Range</option>
+							</select>
+						</div>
 					</div>
-					<div class="verse-audio-timeline">
-						<span id="verse-audio-elapsed">0:00</span>
-						<input id="verse-audio-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek verse audio" aria-valuetext="0:00" disabled>
-						<span id="verse-audio-duration">--:--</span>
-					</div>
-					<div class="verse-audio-volume">
-						<svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg>
-						<input id="verse-audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Verse audio volume">
-					</div>
-					<div class="verse-audio-repeat">
-						<label for="verse-repeat-mode">Repeat</label>
-						<select id="verse-repeat-mode">
-							<option value="off">Off</option>
-							<option value="single">Single Verse</option>
-							<option value="range">Verse Range</option>
-						</select>
+					<div id="verse-range-area" hidden>
+						<button id="verse-repeat-toggle" type="button" aria-expanded="true" aria-controls="verse-repeat-range">Verse Range</button>
 						<div id="verse-repeat-range" hidden>
 							<label for="verse-repeat-from">From</label>
 							<select id="verse-repeat-from"></select>
 							<label for="verse-repeat-to">To</label>
 							<select id="verse-repeat-to"></select>
+							<label for="verse-repeat-count">Plays</label>
+							<select id="verse-repeat-count">
+								<option value="1">1x</option>
+								<option value="3">3x</option>
+								<option value="5">5x</option>
+								<option value="infinite" selected>Infinite</option>
+							</select>
 						</div>
 					</div>
 				</div>

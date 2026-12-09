@@ -8,20 +8,29 @@ const verseAudio = document.getElementById('current-verse-audio');
 const verseAudioControls = document.getElementById('verse-audio-controls');
 const verseAudioStatus = document.getElementById('verse-audio-status');
 const verseRepeatMode = document.getElementById('verse-repeat-mode');
+const verseRangeArea = document.getElementById('verse-range-area');
 const verseRepeatRange = document.getElementById('verse-repeat-range');
 const verseRepeatFrom = document.getElementById('verse-repeat-from');
 const verseRepeatTo = document.getElementById('verse-repeat-to');
+const verseRepeatCount = document.getElementById('verse-repeat-count');
+const verseRepeatToggle = document.getElementById('verse-repeat-toggle');
 const verseAudioPlay = document.getElementById('verse-audio-play');
 const verseAudioStop = document.getElementById('verse-audio-stop');
+const verseAudioPrevious = document.getElementById('verse-audio-prev');
+const verseAudioNext = document.getElementById('verse-audio-next');
 const verseAudioSeek = document.getElementById('verse-audio-seek');
 const verseAudioVolume = document.getElementById('verse-audio-volume');
+const verseAudioMute = document.getElementById('verse-audio-mute');
+const verseAudioSpeed = document.getElementById('verse-audio-speed');
+const verseAudioScope = document.getElementById('verse-audio-scope');
 const verseAudioElapsed = document.getElementById('verse-audio-elapsed');
 const verseAudioDuration = document.getElementById('verse-audio-duration');
 let memorySurahs = [];
 let memoryVerses = [];
 let verseLocations = [];
 let currentVerseIndex = 0;
-let rangeNeedsStart = true;
+let playbackNeedsStart = true;
+let completedRangePlays = 0;
 
 function getVerseKey(verse){
   return typeof verse.reference === 'string' && verse.reference.trim()
@@ -71,6 +80,8 @@ function renderMemoryVerse(){
     verseAudio.removeAttribute('src');
     verseAudio.load();
   }
+  verseAudio.defaultPlaybackRate = Number(verseAudioSpeed.value);
+  verseAudio.playbackRate = Number(verseAudioSpeed.value);
   verseAudioControls.hidden = !audioUrl;
   verseAudioStatus.textContent = audioUrl ? '' : 'Audio is not available for this verse.';
   verseAudioStatus.hidden = !!audioUrl;
@@ -81,12 +92,13 @@ function renderMemoryVerse(){
   if(verseSelect.dataset.surahIndex !== String(location.surahIndex)){
     populateVerseSelect(location.surahIndex);
     populateRepeatRange(location.surahIndex, location.verseIndex);
-    rangeNeedsStart = true;
   }
   verseSelect.value = String(location.verseIndex);
   document.getElementById('memory-verse-position').textContent = `${currentVerseIndex + 1} / ${memoryVerses.length}`;
   previousVerseButton.disabled = currentVerseIndex === 0;
   nextVerseButton.disabled = currentVerseIndex === memoryVerses.length - 1;
+  verseAudioPrevious.disabled = previousVerseButton.disabled;
+  verseAudioNext.disabled = nextVerseButton.disabled;
   document.getElementById('current-verse-content').hidden = false;
   document.getElementById('current-verse-status').hidden = true;
   try{
@@ -98,13 +110,16 @@ function renderMemoryVerse(){
 
 function changeMemoryVerse(direction){
   if(!memoryVerses.length) return;
-  rangeNeedsStart = true;
+  playbackNeedsStart = true;
+  completedRangePlays = 0;
   currentVerseIndex = Math.max(0, Math.min(memoryVerses.length - 1, currentVerseIndex + direction));
   renderMemoryVerse();
 }
 
 previousVerseButton.addEventListener('click', () => changeMemoryVerse(-1));
 nextVerseButton.addEventListener('click', () => changeMemoryVerse(1));
+verseAudioPrevious.addEventListener('click', () => changeMemoryVerse(-1));
+verseAudioNext.addEventListener('click', () => changeMemoryVerse(1));
 async function playVerseAudio(){
   if(!verseAudio.getAttribute('src')) return;
   const audioUrl = verseAudio.getAttribute('src');
@@ -123,53 +138,91 @@ function goToRangeStart(){
   const surahIndex = verseLocations[currentVerseIndex].surahIndex;
   const verseIndex = Number(verseRepeatFrom.value);
   currentVerseIndex = verseLocations.find(location => location.surahIndex === surahIndex && location.verseIndex === verseIndex).globalIndex;
-  rangeNeedsStart = false;
   renderMemoryVerse();
 }
 
-verseRepeatMode.addEventListener('change', () => {
+function startPlayback(){
+  if(playbackNeedsStart){
+    completedRangePlays = 0;
+    if(verseRepeatMode.value === 'range'){
+      goToRangeStart();
+    } else if(verseRepeatMode.value === 'off' && verseAudioScope.value === 'surah'){
+      const surahIndex = verseLocations[currentVerseIndex].surahIndex;
+      currentVerseIndex = verseLocations.find(location => location.surahIndex === surahIndex).globalIndex;
+      renderMemoryVerse();
+    }
+    playbackNeedsStart = false;
+  }
+  playVerseAudio();
+}
+
+function restartPlaybackIfPlaying(){
+  const wasPlaying = !verseAudio.paused;
+  playbackNeedsStart = true;
+  completedRangePlays = 0;
+  if(wasPlaying) startPlayback();
+}
+
+function syncRepeatMode(){
   verseAudio.loop = verseRepeatMode.value === 'single';
   verseRepeatRange.hidden = verseRepeatMode.value !== 'range';
+  verseRangeArea.hidden = verseRepeatMode.value !== 'range';
+  verseRepeatToggle.setAttribute('aria-expanded', String(verseRepeatMode.value === 'range'));
+}
+
+syncRepeatMode();
+window.addEventListener('pageshow', () => {
+  // Browsers may restore form values after pageshow.
+  setTimeout(syncRepeatMode, 0);
+});
+verseRepeatMode.addEventListener('change', () => {
+  syncRepeatMode();
   if(verseRepeatMode.value === 'range'){
     const location = verseLocations[currentVerseIndex];
     populateRepeatRange(location.surahIndex, location.verseIndex);
-    rangeNeedsStart = true;
-    if(!verseAudio.paused){
-      goToRangeStart();
-      playVerseAudio();
-    }
+    restartPlaybackIfPlaying();
+  } else {
+    completedRangePlays = 0;
+    playbackNeedsStart = verseAudio.paused;
   }
+});
+verseRepeatToggle.addEventListener('click', () => {
+  verseRepeatRange.hidden = !verseRepeatRange.hidden;
+  verseRepeatToggle.setAttribute('aria-expanded', String(!verseRepeatRange.hidden));
+  if(!verseRepeatRange.hidden) verseRepeatFrom.focus();
 });
 verseRepeatFrom.addEventListener('change', () => {
   updateRepeatRange();
-  rangeNeedsStart = true;
-  if(!verseAudio.paused){
+  restartPlaybackIfPlaying();
+});
+verseRepeatTo.addEventListener('change', () => {
+  completedRangePlays = 0;
+  if(verseAudio.paused){
+    playbackNeedsStart = true;
+  } else if(verseLocations[currentVerseIndex].verseIndex > Number(verseRepeatTo.value)){
+    verseAudio.pause();
     goToRangeStart();
     playVerseAudio();
   }
 });
-verseRepeatTo.addEventListener('change', () => {
-  if(verseAudio.paused){
-    rangeNeedsStart = true;
-  } else if(verseLocations[currentVerseIndex].verseIndex > Number(verseRepeatTo.value)){
-    goToRangeStart();
-    playVerseAudio();
-  }
+verseRepeatCount.addEventListener('change', () => {
+  completedRangePlays = 0;
+});
+verseAudioScope.addEventListener('change', () => {
+  if(verseRepeatMode.value === 'off') restartPlaybackIfPlaying();
 });
 verseAudioPlay.addEventListener('click', () => {
   if(!verseAudio.paused){
     verseAudio.pause();
     return;
   }
-  if(verseRepeatMode.value === 'range' && rangeNeedsStart){
-    goToRangeStart();
-  }
-  playVerseAudio();
+  startPlayback();
 });
 verseAudioStop.addEventListener('click', () => {
   verseAudio.pause();
   verseAudio.currentTime = 0;
-  rangeNeedsStart = true;
+  playbackNeedsStart = true;
+  completedRangePlays = 0;
   updateAudioPlayback();
   updateAudioProgress();
 });
@@ -179,18 +232,51 @@ verseAudioSeek.addEventListener('input', () => {
 });
 verseAudioVolume.addEventListener('input', () => {
   verseAudio.volume = Number(verseAudioVolume.value);
+  if(verseAudio.volume > 0) verseAudio.muted = false;
+  updateAudioMute();
+});
+function updateAudioMute(){
+  const label = verseAudio.muted ? 'Unmute audio' : 'Mute audio';
+  verseAudioMute.setAttribute('aria-label', label);
+  verseAudioMute.setAttribute('aria-pressed', String(verseAudio.muted));
+  verseAudioMute.title = label;
+}
+verseAudioMute.addEventListener('click', () => {
+  verseAudio.muted = !verseAudio.muted;
+  updateAudioMute();
+});
+verseAudioSpeed.addEventListener('change', () => {
+  verseAudio.defaultPlaybackRate = Number(verseAudioSpeed.value);
+  verseAudio.playbackRate = Number(verseAudioSpeed.value);
 });
 ['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, updateAudioPlayback));
 ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied'].forEach(event => verseAudio.addEventListener(event, updateAudioProgress));
 verseAudio.addEventListener('ended', () => {
-  if(!verseAudio.ended || verseRepeatMode.value !== 'range') return;
+  if(!verseAudio.ended) return;
   const location = verseLocations[currentVerseIndex];
-  if(location.verseIndex >= Number(verseRepeatTo.value)){
-    goToRangeStart();
-  } else {
-    currentVerseIndex += 1;
-    renderMemoryVerse();
+  if(verseRepeatMode.value === 'range'){
+    if(location.verseIndex >= Number(verseRepeatTo.value)){
+      completedRangePlays += 1;
+      if(verseRepeatCount.value !== 'infinite' && completedRangePlays >= Number(verseRepeatCount.value)){
+        playbackNeedsStart = true;
+        return;
+      }
+      goToRangeStart();
+    } else {
+      currentVerseIndex += 1;
+      renderMemoryVerse();
+    }
+    playVerseAudio();
+    return;
   }
+  const next = verseLocations[currentVerseIndex + 1];
+  if(verseRepeatMode.value !== 'off' || verseAudioScope.value === 'verse' || !next ||
+    (verseAudioScope.value !== 'quran-end' && next.surahIndex !== location.surahIndex)){
+    playbackNeedsStart = true;
+    return;
+  }
+  currentVerseIndex += 1;
+  renderMemoryVerse();
   playVerseAudio();
 });
 verseAudio.addEventListener('error', () => {
@@ -202,7 +288,8 @@ surahSelect.addEventListener('change', () => {
   const surahIndex = Number(surahSelect.value);
   const firstVerseIndex = verseLocations.findIndex(location => location.surahIndex === surahIndex);
   if(firstVerseIndex >= 0){
-    rangeNeedsStart = true;
+    playbackNeedsStart = true;
+    completedRangePlays = 0;
     currentVerseIndex = firstVerseIndex;
     renderMemoryVerse();
   }
@@ -212,7 +299,8 @@ verseSelect.addEventListener('change', () => {
   const verseIndex = Number(verseSelect.value);
   const location = verseLocations.find(item => item.surahIndex === surahIndex && item.verseIndex === verseIndex);
   if(location){
-    rangeNeedsStart = true;
+    playbackNeedsStart = true;
+    completedRangePlays = 0;
     currentVerseIndex = location.globalIndex;
     renderMemoryVerse();
   }
