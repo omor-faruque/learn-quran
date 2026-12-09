@@ -52,6 +52,17 @@ function updateAudioProgress(){
   verseAudioSeek.setAttribute('aria-valuetext', formatAudioTime(currentTime));
   verseAudioElapsed.textContent = formatAudioTime(currentTime);
   verseAudioDuration.textContent = hasDuration ? formatAudioTime(verseAudio.duration) : '--:--';
+  if('mediaSession' in navigator && 'setPositionState' in navigator.mediaSession){
+    if(hasDuration){
+      navigator.mediaSession.setPositionState({
+        duration: verseAudio.duration,
+        playbackRate: verseAudio.playbackRate,
+        position: Math.min(currentTime, verseAudio.duration)
+      });
+    } else {
+      navigator.mediaSession.setPositionState();
+    }
+  }
 }
 
 function updateAudioPlayback(){
@@ -61,6 +72,9 @@ function updateAudioPlayback(){
   verseAudioPlay.title = label;
   verseAudioPlay.querySelector('.verse-play-icon').toggleAttribute('hidden', playing);
   verseAudioPlay.querySelector('.verse-pause-icon').toggleAttribute('hidden', !playing);
+  if('mediaSession' in navigator){
+    navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  }
 }
 
 function renderMemoryVerse(){
@@ -88,6 +102,17 @@ function renderMemoryVerse(){
   updateAudioPlayback();
   updateAudioProgress();
   const location = verseLocations[currentVerseIndex];
+  if('mediaSession' in navigator && 'MediaMetadata' in window){
+    navigator.mediaSession.metadata = audioUrl ? new MediaMetadata({
+      title: reference.textContent || `Verse ${location.verseIndex + 1}`,
+      artist: 'Mishary Rashid Alafasy',
+      album: memorySurahs[location.surahIndex].name || 'Quran',
+      artwork: [
+        { src: 'images/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'images/icon-512.png', sizes: '512x512', type: 'image/png' }
+      ]
+    }) : null;
+  }
   surahSelect.value = String(location.surahIndex);
   if(verseSelect.dataset.surahIndex !== String(location.surahIndex)){
     populateVerseSelect(location.surahIndex);
@@ -142,6 +167,7 @@ function goToRangeStart(){
 }
 
 function startPlayback(){
+  if(!memoryVerses.length) return;
   if(playbackNeedsStart){
     completedRangePlays = 0;
     if(verseRepeatMode.value === 'range'){
@@ -218,14 +244,16 @@ verseAudioPlay.addEventListener('click', () => {
   }
   startPlayback();
 });
-verseAudioStop.addEventListener('click', () => {
+function stopVerseAudio(){
   verseAudio.pause();
   verseAudio.currentTime = 0;
   playbackNeedsStart = true;
   completedRangePlays = 0;
   updateAudioPlayback();
   updateAudioProgress();
-});
+  if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+}
+verseAudioStop.addEventListener('click', stopVerseAudio);
 verseAudioSeek.addEventListener('input', () => {
   verseAudio.currentTime = Number(verseAudioSeek.value);
   updateAudioProgress();
@@ -248,6 +276,7 @@ verseAudioMute.addEventListener('click', () => {
 verseAudioSpeed.addEventListener('change', () => {
   verseAudio.defaultPlaybackRate = Number(verseAudioSpeed.value);
   verseAudio.playbackRate = Number(verseAudioSpeed.value);
+  updateAudioProgress();
 });
 ['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, updateAudioPlayback));
 ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied'].forEach(event => verseAudio.addEventListener(event, updateAudioProgress));
@@ -284,6 +313,40 @@ verseAudio.addEventListener('error', () => {
   verseAudioStatus.textContent = 'Could not load the verse audio. Please try again later.';
   verseAudioStatus.hidden = false;
 });
+
+if('mediaSession' in navigator){
+  const mediaActions = {
+    play: () => startPlayback(),
+    pause: () => verseAudio.pause(),
+    stop: stopVerseAudio,
+    previoustrack: () => changeMediaVerse(-1),
+    nexttrack: () => changeMediaVerse(1),
+    seekto: details => {
+      if(Number.isFinite(details.seekTime) && Number.isFinite(verseAudio.duration)){
+        verseAudio.currentTime = Math.max(0, Math.min(details.seekTime, verseAudio.duration));
+      }
+    }
+  };
+  Object.entries(mediaActions).forEach(([action, handler]) => {
+    try{
+      navigator.mediaSession.setActionHandler(action, handler);
+    } catch(err){
+      if(!(err instanceof TypeError) && err.name !== 'NotSupportedError') throw err;
+      console.warn(`Media action not supported: ${action}`, err);
+    }
+  });
+}
+
+function changeMediaVerse(direction){
+  const nextIndex = currentVerseIndex + direction;
+  if(nextIndex < 0 || nextIndex >= memoryVerses.length) return;
+  const wasPlaying = !verseAudio.paused;
+  changeMemoryVerse(direction);
+  if(wasPlaying){
+    playbackNeedsStart = false;
+    playVerseAudio();
+  }
+}
 surahSelect.addEventListener('change', () => {
   const surahIndex = Number(surahSelect.value);
   const firstVerseIndex = verseLocations.findIndex(location => location.surahIndex === surahIndex);

@@ -102,6 +102,16 @@ keeps your place, while Stop resets playback; the next Play starts a range from
 From or a full surah from its first verse. Audio streams from the URLs in
 `data/quran.json` and requires an internet connection.
 
+### Install and listen in the background
+
+Serve the app over HTTPS (or localhost for development). In Chrome on Android,
+use the browser's Install or Add to Home screen menu. In Safari on iPhone, use
+Share > Add to Home Screen. Open Miftah, start playback, and then lock the
+screen. Supported browsers show verse details and playback controls on the lock
+screen. Audio and app pages require an internet connection; they are not saved
+for offline use. Background playback and advancing between verses depend on the
+browser and operating system, so test them on your device.
+
 ## Data Format
 
 The app expects an array in data/words.json with fields like:
