@@ -200,9 +200,10 @@ body.memorization-page{
 .verse-pronunciation dd{ font-size:26px; font-weight:600; line-height:1.65; }
 .verse-audio{ margin-top:24px; font-family:'DM Sans', sans-serif; font-size:14px; }
 #verse-audio-controls:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:16px; border:1px solid #e8e8e8; border-radius:6px; background:#fafafa; }
-.verse-audio-play{ display:flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; padding:0; border:1px solid #ddd; border-radius:50%; background:#fff; color:#111; cursor:pointer; }
-.verse-audio-play svg{ width:18px; height:18px; fill:currentColor; }
-.verse-audio-play svg[hidden]{ display:none; }
+.verse-audio-actions{ display:flex; align-items:center; gap:8px; }
+.verse-audio-button{ display:flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; padding:0; border:1px solid #ddd; border-radius:50%; background:#fff; color:#111; cursor:pointer; }
+.verse-audio-button svg{ width:18px; height:18px; fill:currentColor; }
+.verse-audio-button svg[hidden]{ display:none; }
 .verse-audio-timeline{ display:flex; align-items:center; flex:1 1 200px; gap:12px; min-width:0; color:#555; font-size:12px; font-variant-numeric:tabular-nums; }
 .verse-audio-timeline span{ min-width:32px; }
 .verse-audio-timeline span:last-child{ text-align:right; }
@@ -216,8 +217,8 @@ body.memorization-page{
 .verse-audio-repeat{ color:#555; font-size:12px; }
 .verse-audio-repeat select{ height:36px; padding:0 8px; border:1px solid #ddd; border-radius:4px; background:#fff; color:#111; font:12px 'DM Sans', sans-serif; }
 #verse-repeat-from, #verse-repeat-to{ width:55px; }
-.verse-audio-play:hover{ border-color:#111; color:#111; }
-.verse-audio-play:focus-visible, .verse-audio-repeat select:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
+.verse-audio-button:hover{ border-color:#111; color:#111; }
+.verse-audio-button:focus-visible, .verse-audio-repeat select:focus-visible, #verse-audio-seek:focus-visible, #verse-audio-volume:focus-visible{ outline:2px solid #111; outline-offset:3px; }
 #verse-audio-status{ margin:10px 0 0; }
 #current-verse-status{ font-family:'DM Sans', sans-serif; font-size:14px; line-height:1.6; }
 @media (max-width:760px){

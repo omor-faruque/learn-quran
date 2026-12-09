@@ -55,10 +55,15 @@
 			<div class="verse-audio">
 				<div id="verse-audio-controls" role="group" aria-label="Verse audio">
 					<audio id="current-verse-audio" preload="none"></audio>
-					<button id="verse-audio-play" class="verse-audio-play" type="button" aria-label="Play verse" title="Play verse">
-						<svg class="verse-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-						<svg class="verse-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
-					</button>
+					<div class="verse-audio-actions">
+						<button id="verse-audio-play" class="verse-audio-button" type="button" aria-label="Play verse" title="Play verse">
+							<svg class="verse-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+							<svg class="verse-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+						</button>
+						<button id="verse-audio-stop" class="verse-audio-button" type="button" aria-label="Stop verse" title="Stop verse">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>
+						</button>
+					</div>
 					<div class="verse-audio-timeline">
 						<span id="verse-audio-elapsed">0:00</span>
 						<input id="verse-audio-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek verse audio" aria-valuetext="0:00" disabled>

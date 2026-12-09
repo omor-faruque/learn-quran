@@ -12,6 +12,7 @@ const verseRepeatRange = document.getElementById('verse-repeat-range');
 const verseRepeatFrom = document.getElementById('verse-repeat-from');
 const verseRepeatTo = document.getElementById('verse-repeat-to');
 const verseAudioPlay = document.getElementById('verse-audio-play');
+const verseAudioStop = document.getElementById('verse-audio-stop');
 const verseAudioSeek = document.getElementById('verse-audio-seek');
 const verseAudioVolume = document.getElementById('verse-audio-volume');
 const verseAudioElapsed = document.getElementById('verse-audio-elapsed');
@@ -49,8 +50,8 @@ function updateAudioPlayback(){
   const label = playing ? 'Pause verse' : 'Play verse';
   verseAudioPlay.setAttribute('aria-label', label);
   verseAudioPlay.title = label;
-  verseAudioPlay.querySelector('.verse-play-icon').hidden = playing;
-  verseAudioPlay.querySelector('.verse-pause-icon').hidden = !playing;
+  verseAudioPlay.querySelector('.verse-play-icon').toggleAttribute('hidden', playing);
+  verseAudioPlay.querySelector('.verse-pause-icon').toggleAttribute('hidden', !playing);
 }
 
 function renderMemoryVerse(){
@@ -165,6 +166,13 @@ verseAudioPlay.addEventListener('click', () => {
   }
   playVerseAudio();
 });
+verseAudioStop.addEventListener('click', () => {
+  verseAudio.pause();
+  verseAudio.currentTime = 0;
+  rangeNeedsStart = true;
+  updateAudioPlayback();
+  updateAudioProgress();
+});
 verseAudioSeek.addEventListener('input', () => {
   verseAudio.currentTime = Number(verseAudioSeek.value);
   updateAudioProgress();
@@ -175,7 +183,7 @@ verseAudioVolume.addEventListener('input', () => {
 ['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, updateAudioPlayback));
 ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied'].forEach(event => verseAudio.addEventListener(event, updateAudioProgress));
 verseAudio.addEventListener('ended', () => {
-  if(verseRepeatMode.value !== 'range') return;
+  if(!verseAudio.ended || verseRepeatMode.value !== 'range') return;
   const location = verseLocations[currentVerseIndex];
   if(location.verseIndex >= Number(verseRepeatTo.value)){
     goToRangeStart();
