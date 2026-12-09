@@ -100,7 +100,8 @@ of total plays or infinitely. A new range starts and ends at the current verse;
 adjust From and To as needed. Changing verses manually pauses playback. Pause
 keeps your place, while Stop resets playback; the next Play starts a range from
 From or a full surah from its first verse. Audio streams from the URLs in
-`data/quran.json` and requires an internet connection.
+`data/quran.json` and requires an internet connection. The browser may cache
+played audio and reuse it during repeats, but it can also evict or refetch it.
 
 ### Install and listen in the background
 
@@ -109,8 +110,9 @@ use the browser's Install or Add to Home screen menu. In Safari on iPhone, use
 Share > Add to Home Screen. Open Miftah, start playback, and then lock the
 screen. Supported browsers show verse details and playback controls on the lock
 screen. Audio and app pages require an internet connection; they are not saved
-for offline use. Background playback and advancing between verses depend on the
-browser and operating system, so test them on your device.
+for offline use. Range repeat requires the browser to advance between audio
+files in the background. Background playback and advancing between verses
+depend on the browser and operating system, so test them on your device.
 
 ## Data Format
 

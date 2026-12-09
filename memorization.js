@@ -65,19 +65,20 @@ function updateAudioProgress(){
   }
 }
 
-function updateAudioPlayback(){
+function updateAudioPlayback(keepSessionActive = false){
   const playing = !verseAudio.paused && !verseAudio.ended;
   const label = playing ? 'Pause verse' : 'Play verse';
   verseAudioPlay.setAttribute('aria-label', label);
   verseAudioPlay.title = label;
   verseAudioPlay.querySelector('.verse-play-icon').toggleAttribute('hidden', playing);
   verseAudioPlay.querySelector('.verse-pause-icon').toggleAttribute('hidden', !playing);
-  if('mediaSession' in navigator){
+  // Keep the session playing at a track boundary until the next verse is ready.
+  if('mediaSession' in navigator && !keepSessionActive && !verseAudio.ended){
     navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   }
 }
 
-function renderMemoryVerse(){
+function renderMemoryVerse(keepSessionActive = false){
   const verse = memoryVerses[currentVerseIndex];
   verseFields.forEach(field => {
     document.getElementById(`current-verse-${field}`).textContent = verse[field];
@@ -99,7 +100,7 @@ function renderMemoryVerse(){
   verseAudioControls.hidden = !audioUrl;
   verseAudioStatus.textContent = audioUrl ? '' : 'Audio is not available for this verse.';
   verseAudioStatus.hidden = !!audioUrl;
-  updateAudioPlayback();
+  updateAudioPlayback(keepSessionActive);
   updateAudioProgress();
   const location = verseLocations[currentVerseIndex];
   if('mediaSession' in navigator && 'MediaMetadata' in window){
@@ -146,24 +147,34 @@ nextVerseButton.addEventListener('click', () => changeMemoryVerse(1));
 verseAudioPrevious.addEventListener('click', () => changeMemoryVerse(-1));
 verseAudioNext.addEventListener('click', () => changeMemoryVerse(1));
 async function playVerseAudio(){
-  if(!verseAudio.getAttribute('src')) return;
+  if(!verseAudio.getAttribute('src')){
+    updateAudioPlayback();
+    return;
+  }
   const audioUrl = verseAudio.getAttribute('src');
   verseAudioStatus.hidden = true;
   try{
     await verseAudio.play();
   } catch(err){
-    if(err.name === 'AbortError' || verseAudio.getAttribute('src') !== audioUrl) return;
+    if(err.name === 'AbortError' || verseAudio.getAttribute('src') !== audioUrl){
+      if(verseAudio.getAttribute('src') === audioUrl && verseAudio.paused &&
+        'mediaSession' in navigator && navigator.mediaSession.playbackState === 'playing'){
+        updateAudioPlayback();
+      }
+      return;
+    }
     console.error('Failed to play verse audio', err);
     verseAudioStatus.textContent = 'Could not play the verse audio. Please try again later.';
     verseAudioStatus.hidden = false;
+    updateAudioPlayback();
   }
 }
 
-function goToRangeStart(){
+function goToRangeStart(keepSessionActive = false){
   const surahIndex = verseLocations[currentVerseIndex].surahIndex;
   const verseIndex = Number(verseRepeatFrom.value);
   currentVerseIndex = verseLocations.find(location => location.surahIndex === surahIndex && location.verseIndex === verseIndex).globalIndex;
-  renderMemoryVerse();
+  renderMemoryVerse(keepSessionActive);
 }
 
 function startPlayback(){
@@ -278,7 +289,7 @@ verseAudioSpeed.addEventListener('change', () => {
   verseAudio.playbackRate = Number(verseAudioSpeed.value);
   updateAudioProgress();
 });
-['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, updateAudioPlayback));
+['play', 'pause', 'ended'].forEach(event => verseAudio.addEventListener(event, () => updateAudioPlayback()));
 ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied'].forEach(event => verseAudio.addEventListener(event, updateAudioProgress));
 verseAudio.addEventListener('ended', () => {
   if(!verseAudio.ended) return;
@@ -288,12 +299,13 @@ verseAudio.addEventListener('ended', () => {
       completedRangePlays += 1;
       if(verseRepeatCount.value !== 'infinite' && completedRangePlays >= Number(verseRepeatCount.value)){
         playbackNeedsStart = true;
+        if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
         return;
       }
-      goToRangeStart();
+      goToRangeStart(true);
     } else {
       currentVerseIndex += 1;
-      renderMemoryVerse();
+      renderMemoryVerse(true);
     }
     playVerseAudio();
     return;
@@ -302,10 +314,11 @@ verseAudio.addEventListener('ended', () => {
   if(verseRepeatMode.value !== 'off' || verseAudioScope.value === 'verse' || !next ||
     (verseAudioScope.value !== 'quran-end' && next.surahIndex !== location.surahIndex)){
     playbackNeedsStart = true;
+    if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     return;
   }
   currentVerseIndex += 1;
-  renderMemoryVerse();
+  renderMemoryVerse(true);
   playVerseAudio();
 });
 verseAudio.addEventListener('error', () => {
